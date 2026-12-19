@@ -21,13 +21,19 @@
         })();
     </script>
     <meta name="google-site-verification" content="{{ site_meta.google_site_verification }}">
+    <meta name="author" content="{{ site_meta.owner }}">
+    <meta name="robots" content="{% block robots %}index, follow{% endblock robots %}">
     <meta name="description" content="{% block desc %}{{ site_meta.default_description }}{% endblock desc %}">
     <meta name="keywords" content="{% block tags %}{{ site_meta.default_keywords }}{% endblock tags %}">
+    <link rel="canonical" href="{% block canonical %}{{ canonical_url }}{% endblock canonical %}">
     <meta property="og:site_name" content="{{ site_meta.brand_legal }}">
-    <meta property="og:type" content="website">
+    <meta property="og:type" content="{% block og_type %}website{% endblock og_type %}">
+    <meta property="og:locale" content="en_US">
+    <meta property="og:url" content="{{ canonical_url }}">
     <meta property="og:title" content="{% block og_title %}{{ site_meta.brand }} | {{ site_meta.owner }}{% endblock og_title %}">
     <meta property="og:description" content="{% block og_desc %}{{ site_meta.default_description }}{% endblock og_desc %}">
     <meta property="og:image" content="{{ site_meta.site_url }}{% static 'surface/images/Novfensec.png' %}">
+    <meta property="og:image:alt" content="Novfensec wordmark logo">
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{% block tw_title %}{{ site_meta.brand }} | {{ site_meta.owner }}{% endblock tw_title %}">
     <meta name="twitter:description" content="{% block tw_desc %}{{ site_meta.default_description }}{% endblock tw_desc %}">

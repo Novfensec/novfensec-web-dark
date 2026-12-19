@@ -79,6 +79,33 @@ class SurfaceRoutesTests(TestCase):
         self.assertEqual(self.client.get(reverse("support")).status_code, 200)
         self.assertEqual(self.client.get(reverse("donate")).status_code, 200)
 
+    def test_seo_robots_sitemap_canonical_and_jsonld(self):
+        robots_resp = self.client.get(reverse("robots"))
+        self.assertContains(robots_resp, "Disallow: /admin/")
+        self.assertContains(robots_resp, "Sitemap: https://novfensec.vercel.app/sitemap.xml")
+
+        sitemap_resp = self.client.get(reverse("sitemap"))
+        self.assertContains(sitemap_resp, "<lastmod>")
+        self.assertContains(sitemap_resp, "/sponsor/</loc>")
+
+        self.assertRedirects(
+            self.client.get(reverse("sitemap_index")),
+            "/sitemap.xml",
+            status_code=301,
+            fetch_redirect_response=False,
+        )
+
+        home = self.client.get(reverse("home"))
+        self.assertContains(home, '<link rel="canonical" href="https://novfensec.vercel.app/">')
+        self.assertContains(home, 'application/ld+json')
+        self.assertContains(home, 'name="robots" content="index, follow"')
+
+        not_found = self.client.get("/does-not-exist/")
+        self.assertContains(not_found, 'name="robots" content="noindex, nofollow"', status_code=404)
+
+        login_page = self.client.get(reverse("login"))
+        self.assertContains(login_page, 'name="robots" content="noindex, nofollow"')
+
     def test_contact_submission_persists(self):
         response = self.client.post(
             reverse("contact"),

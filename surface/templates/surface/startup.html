@@ -3,6 +3,9 @@
 
 {% block home %}current{% endblock home %}
 {% block title %}Novfensec | Kartavya Shukla{% endblock title %}
+{% block head %}
+<script type="application/ld+json">{{ structured_data_json }}</script>
+{% endblock head %}
 
 {% block content %}
 <section class="hero-section">

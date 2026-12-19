@@ -30,6 +30,7 @@ urlpatterns = [
     path("terms", views.terms),
     re_path(r"^robots\.txt$", views.robots, name="robots"),
     re_path(r"^sitemap\.xml$", views.sitemap, name="sitemap"),
+    re_path(r"^sitemap_index\.xml$", views.sitemap_index_redirect, name="sitemap_index"),
     path("signup/", views.handlrSignUp, name="signup"),
     path("signup", views.handlrSignUp),
     path("login/", views.handlrLogin, name="login"),

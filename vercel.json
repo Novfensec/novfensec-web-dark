@@ -16,7 +16,24 @@
     { "source": "/github-sponsors", "destination": "https://github.com/sponsors/novfensec", "permanent": false },
     { "source": "/paypal", "destination": "https://paypal.me/KARTAVYASHUKLA", "permanent": false },
     { "source": "/support", "destination": "/sponsor/", "permanent": false },
-    { "source": "/donate", "destination": "/sponsor/", "permanent": false }
+    { "source": "/donate", "destination": "/sponsor/", "permanent": false },
+    { "source": "/sitemap_index.xml", "destination": "/sitemap.xml", "permanent": true },
+    { "source": "/projects", "destination": "/portfolio/", "permanent": true },
+    { "source": "/projects/", "destination": "/portfolio/", "permanent": true },
+    { "source": "/courses", "destination": "/portfolio/", "permanent": true },
+    { "source": "/courses/", "destination": "/portfolio/", "permanent": true },
+    { "source": "/courses/python", "destination": "/blog/", "permanent": true },
+    { "source": "/courses/python/", "destination": "/blog/", "permanent": true },
+    {
+      "source": "/blog/Building-a-Notepad-Application-with-TkModule-A-Pythonic-Approach",
+      "destination": "/blog/building-a-notepad-application-with-tkmodule-a-pythonic-approach/",
+      "permanent": true
+    },
+    {
+      "source": "/blog/Building-a-Notepad-Application-with-TkModule-A-Pythonic-Approach/",
+      "destination": "/blog/building-a-notepad-application-with-tkmodule-a-pythonic-approach/",
+      "permanent": true
+    }
   ],
   "headers": [
     {

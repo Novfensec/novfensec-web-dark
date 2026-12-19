@@ -1,5 +1,9 @@
 from __future__ import annotations
 
+import json
+from datetime import date
+from xml.sax.saxutils import escape
+
 from django.conf import settings
 from django.contrib import messages
 from django.contrib.auth import authenticate, login, logout
@@ -10,6 +14,7 @@ from django.core.validators import validate_email
 from django.http import HttpResponse
 from django.shortcuts import redirect, render
 from django.utils.http import url_has_allowed_host_and_scheme
+from django.utils.safestring import mark_safe
 
 from .data import (
     FOCUS_AREAS,
@@ -19,6 +24,7 @@ from .data import (
     PROJECTS,
     SITE_META,
     SKILL_GROUPS,
+    SOCIAL_LINKS,
     SUPPORT_LINKS,
     TIMELINE,
 )
@@ -66,12 +72,35 @@ def _render_error(request, code: str, status: int):
 
 
 def surface(request):
+    site_url = getattr(settings, "SITE_URL", SITE_META["site_url"]).rstrip("/")
     featured_projects = [project for project in PROJECTS if project["featured"]]
+    structured_data = {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "Person",
+                "name": SITE_META["owner"],
+                "alternateName": SITE_META["brand"],
+                "url": f"{site_url}/",
+                "email": f"mailto:{SITE_META['email']}",
+                "jobTitle": "Systems & Software Engineer",
+                "sameAs": [item["url"] for item in SOCIAL_LINKS if item["slug"] != "discord"],
+            },
+            {
+                "@type": "WebSite",
+                "name": SITE_META["brand"],
+                "url": f"{site_url}/",
+                "description": SITE_META["default_description"],
+            },
+        ],
+    }
+    json_ld = mark_safe(json.dumps(structured_data).replace("</", "<\\/"))
     context = {
         "hero_slides": HERO_SLIDES,
         "focus_areas": FOCUS_AREAS,
         "featured_projects": featured_projects,
         "latest_posts": POSTS[:3],
+        "structured_data_json": json_ld,
     }
     return render(request, "surface/startup.html", context)
 
@@ -134,25 +163,37 @@ def terms(request):
 
 def robots(request):
     site_url = getattr(settings, "SITE_URL", SITE_META["site_url"]).rstrip("/")
-    body = f"User-agent: *\nAllow: /\n\nSitemap: {site_url}/sitemap.xml\n"
-    return HttpResponse(body, content_type="text/plain; charset=utf-8")
+    lines = [
+        "User-agent: *",
+        "Allow: /",
+        "Disallow: /admin/",
+        "Disallow: /login/",
+        "Disallow: /signup/",
+        "Disallow: /logout/",
+        "",
+        f"Sitemap: {site_url}/sitemap.xml",
+        "",
+    ]
+    return HttpResponse("\n".join(lines), content_type="text/plain; charset=utf-8")
 
 
 def sitemap(request):
     site_url = getattr(settings, "SITE_URL", SITE_META["site_url"]).rstrip("/")
-    paths = [
-        "/",
-        "/portfolio/",
-        "/about/",
-        "/blog/",
-        "/contact/",
-        "/sponsor/",
-        "/privacy/",
-        "/terms/",
-        *[f"/blog/{post['slug']}/" for post in POSTS],
+    today = date.today().isoformat()
+    entries = [
+        ("/", today),
+        ("/portfolio/", today),
+        ("/about/", today),
+        ("/blog/", today),
+        ("/contact/", today),
+        ("/sponsor/", today),
+        ("/privacy/", today),
+        ("/terms/", today),
+        *[(f"/blog/{post['slug']}/", post["date"]) for post in POSTS],
     ]
     urls_xml = "\n".join(
-        f"  <url><loc>{site_url}{path}</loc></url>" for path in paths
+        f"  <url>\n    <loc>{escape(site_url + path)}</loc>\n    <lastmod>{escape(lastmod)}</lastmod>\n  </url>"
+        for path, lastmod in entries
     )
     xml = (
         '<?xml version="1.0" encoding="UTF-8"?>\n'
@@ -161,6 +202,10 @@ def sitemap(request):
         "</urlset>\n"
     )
     return HttpResponse(xml, content_type="application/xml; charset=utf-8")
+
+
+def sitemap_index_redirect(request):
+    return redirect("/sitemap.xml", permanent=True)
 
 
 def github(request):
