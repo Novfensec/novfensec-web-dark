@@ -1,0 +1,36 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "installCommand": "python3 -m pip install -r requirements-static.txt",
+  "buildCommand": "python3 build_static.py",
+  "outputDirectory": "dist",
+  "trailingSlash": true,
+  "redirects": [
+    { "source": "/github", "destination": "https://github.com/Novfensec", "permanent": false },
+    { "source": "/channel", "destination": "https://www.youtube.com/@NovfensecInc?sub_confirmation=1", "permanent": false },
+    { "source": "/codepen", "destination": "https://www.codepen.io/novfensec", "permanent": false },
+    { "source": "/stackoverflow", "destination": "https://stackoverflow.com/users/16486510/novfensec", "permanent": false },
+    { "source": "/linkedin", "destination": "https://www.linkedin.com/in/kartavya-shukla", "permanent": false },
+    { "source": "/pypi", "destination": "https://pypi.org/user/Novfensec/", "permanent": false },
+    { "source": "/reddit", "destination": "https://www.reddit.com/user/novfensec/", "permanent": false },
+    { "source": "/discord", "destination": "https://discord.com/invite/SYt8gZVtzQ/", "permanent": false },
+    { "source": "/github-sponsors", "destination": "https://github.com/sponsors/novfensec", "permanent": false },
+    { "source": "/paypal", "destination": "https://paypal.me/KARTAVYASHUKLA", "permanent": false },
+    { "source": "/support", "destination": "/sponsor/", "permanent": false },
+    { "source": "/donate", "destination": "/sponsor/", "permanent": false }
+  ],
+  "headers": [
+    {
+      "source": "/static/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" }
+      ]
+    }
+  ]
+}

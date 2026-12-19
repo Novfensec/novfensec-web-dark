@@ -1,0 +1,55 @@
+{% extends 'surface/surface.html' %}
+
+{% block blog %}current{% endblock blog %}
+{% block title %}{{ post.title }} | Novfensec{% endblock title %}
+{% block desc %}{{ post.excerpt }}{% endblock desc %}
+{% block og_title %}{{ post.title }} | Novfensec{% endblock og_title %}
+{% block og_desc %}{{ post.excerpt }}{% endblock og_desc %}
+
+{% block content %}
+<article class="py-5">
+    <div class="container" style="max-width: 52rem;">
+        <div class="mb-4">
+            <a href="{% url 'blog' %}" class="btn-nfs-ghost btn-sm-nfs mb-3">
+                {% include 'surface/_icon.html' with name='arrow-left' size='14' %}
+                <span>Back to Blog</span>
+            </a>
+            <div class="d-flex flex-wrap align-items-center gap-2 small text-muted-nfs mb-2">
+                <time datetime="{{ post.date }}">{{ post.date_display }}</time>
+                <span>&middot;</span>
+                <span>{{ post.author }}</span>
+                <span>&middot;</span>
+                <span>{{ post.read_time }}</span>
+            </div>
+            <h1 class="hero-title mb-3" style="font-size: clamp(1.85rem, 3.6vw, 2.75rem);">{{ post.title }}</h1>
+            <div class="d-flex flex-wrap gap-1 mb-4">
+                {% for tag in post.tags %}
+                <span class="tech-pill">{{ tag }}</span>
+                {% endfor %}
+            </div>
+            {% if post.repo_url or post.video_url %}
+            <div class="d-flex flex-wrap gap-2">
+                {% if post.repo_url %}
+                <a href="{{ post.repo_url }}" target="_blank" rel="noopener noreferrer" class="btn-nfs-secondary btn-sm-nfs">
+                    {% include 'surface/_icon.html' with name='github' size='15' %}
+                    <span>Source Code</span>
+                </a>
+                {% endif %}
+                {% if post.video_url %}
+                <a href="{{ post.video_url }}" target="_blank" rel="noopener noreferrer" class="btn-nfs-ghost btn-sm-nfs">
+                    {% include 'surface/_icon.html' with name='youtube' size='15' %}
+                    <span>Watch ASMR Video</span>
+                </a>
+                {% endif %}
+            </div>
+            {% endif %}
+        </div>
+
+        <div class="nfs-card p-4 p-md-5">
+            <div class="article-prose">
+                {% include post.template %}
+            </div>
+        </div>
+    </div>
+</article>
+{% endblock content %}

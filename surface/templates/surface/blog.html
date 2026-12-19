@@ -1,0 +1,87 @@
+{% extends 'surface/surface.html' %}
+
+{% block blog %}current{% endblock blog %}
+{% block title %}Blog | Novfensec{% endblock title %}
+{% block desc %}Articles, walkthroughs, and archived dev notes by Kartavya Shukla (Novfensec).{% endblock desc %}
+
+{% block external %}
+<section class="page-hero">
+    <div class="container">
+        <div class="section-eyebrow">Writing &amp; Dev Notes</div>
+        <h1 class="hero-title mb-2" style="font-size: clamp(2rem, 4vw, 3rem);">Blog</h1>
+        <p class="hero-lead mb-0">
+            Technical notes and tutorials. First entry migrated from <code>novfensec-web</code>.
+        </p>
+    </div>
+</section>
+{% endblock external %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4">
+            {% for post in posts %}
+            <div class="col-lg-8">
+                <article class="nfs-card p-4">
+                    <div class="d-flex flex-wrap align-items-center gap-2 small text-muted-nfs mb-2">
+                        <time datetime="{{ post.date }}">{{ post.date_display }}</time>
+                        <span>&middot;</span>
+                        <span>{{ post.author }}</span>
+                        <span>&middot;</span>
+                        <span>{{ post.read_time }}</span>
+                    </div>
+                    <h2 class="h3 text-strong mb-2">
+                        <a href="{% url 'blog_post' post.slug %}" class="text-strong">{{ post.title }}</a>
+                    </h2>
+                    <p class="text-secondary-nfs mb-3">{{ post.excerpt }}</p>
+                    <div class="d-flex flex-wrap gap-1 mb-4">
+                        {% for tag in post.tags %}
+                        <span class="tech-pill">{{ tag }}</span>
+                        {% endfor %}
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{% url 'blog_post' post.slug %}" class="btn-nfs-primary btn-sm-nfs">
+                            <span>Read Article</span>
+                            {% include 'surface/_icon.html' with name='arrow-right' size='14' %}
+                        </a>
+                        {% if post.repo_url %}
+                        <a href="{{ post.repo_url }}" target="_blank" rel="noopener noreferrer" class="btn-nfs-secondary btn-sm-nfs">
+                            {% include 'surface/_icon.html' with name='github' size='14' %}
+                            <span>Source Code</span>
+                        </a>
+                        {% endif %}
+                    </div>
+                </article>
+            </div>
+            {% empty %}
+            <div class="col-12">
+                <div class="nfs-card p-5 text-center">
+                    <p class="text-secondary-nfs mb-0">More write-ups on UEFI bootloaders, CEF bindings, and Kivy architecture are on the way.</p>
+                </div>
+            </div>
+            {% endfor %}
+
+            <div class="col-lg-4">
+                <aside class="nfs-card p-4">
+                    <div class="section-eyebrow">Upcoming Topics</div>
+                    <h2 class="h5 text-strong mb-3">In the Pipeline</h2>
+                    <ul class="list-unstyled d-flex flex-column gap-3 small text-secondary-nfs mb-0">
+                        <li class="d-flex gap-2">
+                            <span class="text-cg font-mono">01</span>
+                            <span>Notes from designing the <code>nth</code> UEFI boot protocol in C</span>
+                        </li>
+                        <li class="d-flex gap-2">
+                            <span class="text-cg font-mono">02</span>
+                            <span>Embedding Chromium cleanly in Python with <code>pybindcef</code></span>
+                        </li>
+                        <li class="d-flex gap-2">
+                            <span class="text-cg font-mono">03</span>
+                            <span>Hardware-accelerated decoding with FFmpeg &amp; <code>VideoNative</code></span>
+                        </li>
+                    </ul>
+                </aside>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock content %}

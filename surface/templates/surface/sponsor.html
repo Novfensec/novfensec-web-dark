@@ -1,0 +1,98 @@
+{% extends 'surface/surface.html' %}
+
+{% block sponsor %}current{% endblock sponsor %}
+{% block title %}Support / Donate | Novfensec{% endblock title %}
+{% block desc %}Donate or support open-source projects by Kartavya Shukla (Novfensec) on GitHub Sponsors or PayPal.{% endblock desc %}
+
+{% block external %}
+<section class="page-hero">
+    <div class="container">
+        <div class="section-eyebrow">Donate &amp; Support</div>
+        <h1 class="hero-title mb-2" style="font-size: clamp(2rem, 4vw, 3rem);">Support the Work</h1>
+        <p class="hero-lead mb-0">
+            All repositories stay public and free to use. If nth, ksproject, pybindcef,
+            VideoNative, CarbonKivy, or KvDeveloper saved you time, you can donate here.
+        </p>
+    </div>
+</section>
+{% endblock external %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container" style="max-width: 56rem;">
+        <div class="row g-4">
+            <div class="col-md-6">
+                <article class="nfs-card p-4 p-md-5">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="icon-tile">
+                            {% include 'surface/_icon.html' with name='github' size='22' %}
+                        </div>
+                        <div>
+                            <h2 class="h4 text-strong mb-0">GitHub Sponsors</h2>
+                            <div class="small font-mono text-cg">github.com/sponsors/novfensec</div>
+                        </div>
+                    </div>
+                    <p class="text-secondary-nfs mb-4 flex-grow-1">
+                        Monthly or one-time sponsorship tied directly to my GitHub profile.
+                        Zero extra accounts if you already use GitHub.
+                    </p>
+                    <a href="{{ site_meta.sponsors_url }}" target="_blank" rel="noopener noreferrer"
+                        class="btn-nfs-primary w-100">
+                        {% include 'surface/_icon.html' with name='heart' size='16' %}
+                        <span>Sponsor on GitHub</span>
+                        {% include 'surface/_icon.html' with name='arrow-up-right' size='15' %}
+                    </a>
+                </article>
+            </div>
+
+            <div class="col-md-6">
+                <article class="nfs-card p-4 p-md-5">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="icon-tile">
+                            {% include 'surface/_icon.html' with name='paypal' size='22' %}
+                        </div>
+                        <div>
+                            <h2 class="h4 text-strong mb-0">PayPal</h2>
+                            <div class="small font-mono text-cg">paypal.me/KARTAVYASHUKLA</div>
+                        </div>
+                    </div>
+                    <p class="text-secondary-nfs mb-4 flex-grow-1">
+                        Send a quick one-time contribution via PayPal.me without setting up
+                        a recurring tier.
+                    </p>
+                    <a href="{{ site_meta.paypal_url }}" target="_blank" rel="noopener noreferrer"
+                        class="btn-nfs-secondary w-100">
+                        {% include 'surface/_icon.html' with name='paypal' size='16' %}
+                        <span>Support via PayPal</span>
+                        {% include 'surface/_icon.html' with name='arrow-up-right' size='15' %}
+                    </a>
+                </article>
+            </div>
+        </div>
+
+        <div class="nfs-card p-4 mt-4 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+            <div class="small text-secondary-nfs">
+                Bottom support banner preference for this browser session.
+            </div>
+            <button type="button" class="btn-nfs-ghost btn-sm-nfs flex-shrink-0" data-toggle-support-banner>
+                Reset banner for session
+            </button>
+        </div>
+
+        <div class="nfs-card p-4 mt-3 d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3">
+            <div class="small text-secondary-nfs">
+                Contributing to the <strong class="text-strong">KvDeveloper</strong> ecosystem?
+                Project-specific funding is also listed on Open Collective.
+            </div>
+            <a href="{{ site_meta.opencollective_url }}" target="_blank" rel="noopener noreferrer"
+                class="btn-nfs-ghost btn-sm-nfs flex-shrink-0">
+                {% include 'surface/_icon.html' with name='opencollective' size='15' %}
+                <span>Open Collective</span>
+                {% include 'surface/_icon.html' with name='arrow-up-right' size='14' %}
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock content %}
+
+{% block support_banner %}{% endblock support_banner %}

@@ -1,0 +1,36 @@
+{% extends 'surface/surface.html' %}
+
+{% block title %}{% if doc == 'privacy' %}Privacy Policy{% else %}Terms of Use{% endif %} | Novfensec{% endblock title %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container" style="max-width: 48rem;">
+        <div class="nfs-card p-4 p-md-5">
+            <div class="section-eyebrow">Legal</div>
+            {% if doc == 'privacy' %}
+            <h1 class="h2 text-strong mb-3">Privacy Policy</h1>
+            <div class="article-prose">
+                <p>Novfensec respects your privacy. This website is primarily an open-source engineering portfolio and blog maintained by {{ site_meta.owner }}.</p>
+                <h2>Information Collected</h2>
+                <p>When browsing the static site, no personal tracking cookies or analytics profiles are created by Novfensec. If you submit the contact form on the live Django server, only the name, email, optional phone number, and message you enter are stored so I can reply.</p>
+                <h2>Third-Party Links</h2>
+                <p>Links to GitHub, YouTube, PyPI, LinkedIn, CodePen, Stack Overflow, Discord, Reddit, Open Collective, and PayPal are governed by those platforms&rsquo; respective privacy policies.</p>
+                <h2>Contact</h2>
+                <p>To request removal of any contact submission, email <a href="mailto:{{ site_meta.email }}">{{ site_meta.email }}</a>.</p>
+            </div>
+            {% else %}
+            <h1 class="h2 text-strong mb-3">Terms of Use</h1>
+            <div class="article-prose">
+                <p>Welcome to Novfensec. By browsing this website, you agree to these straightforward terms.</p>
+                <h2>Open-Source Content</h2>
+                <p>Website source code is provided under the repository&rsquo;s MIT License unless stated otherwise. Linked open-source repositories carry their own licenses on GitHub.</p>
+                <h2>Educational Content &amp; Accuracy</h2>
+                <p>Tutorials, code snippets, and project write-ups are provided &ldquo;as is&rdquo; for learning and reference without warranty of any kind.</p>
+                <h2>Contact</h2>
+                <p>Questions about permissions or licensing can be sent to <a href="mailto:{{ site_meta.email }}">{{ site_meta.email }}</a>.</p>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock content %}

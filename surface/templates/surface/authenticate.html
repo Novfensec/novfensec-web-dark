@@ -1,59 +1,82 @@
 {% extends 'surface/surface.html' %}
+
+{% block title %}{% if display %}Sign Up{% else %}Login{% endif %} | Novfensec{% endblock title %}
+
 {% block content %}
-<div class="container-mid mx-auto hover-box text-cg p-4 rounded shadow-lg">
-    {% if display %}
-    <h1 class="text-surface">SignUp Here</h1>
-    <hr>
-    <form action="/signup" method="post">
-        {% csrf_token %}
-        <div class="form-group py-2">
-            <label for="username">Username</label>
-            <input type="text" class="form-control" id="username" name="username" placeholder="Choose a unique username"
-                required>
+<section class="py-5">
+    <div class="container d-flex justify-content-center">
+        <div class="container-mid nfs-card p-4 p-md-5">
+            <div class="d-flex gap-2 p-1 rounded-3 mb-4" style="background-color: var(--dark-deep); border: 1px solid var(--border-subtle);">
+                <a href="{% url 'login' %}" class="flex-fill text-center py-2 rounded-2 small fw-semibold {% if not display %}text-strong{% else %}text-muted-nfs{% endif %}"
+                    {% if not display %}style="background-color: var(--success); color: var(--chrome-green) !important;"{% endif %}>Login</a>
+                <a href="{% url 'signup' %}" class="flex-fill text-center py-2 rounded-2 small fw-semibold {% if display %}text-strong{% else %}text-muted-nfs{% endif %}"
+                    {% if display %}style="background-color: var(--success); color: var(--chrome-green) !important;"{% endif %}>Sign Up</a>
+            </div>
+
+            {% if display %}
+            <h1 class="h3 text-strong mb-1">Create Account</h1>
+            <p class="small text-muted-nfs mb-4">Join the live Novfensec Django site.</p>
+            <form action="{% url 'signup' %}" method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="username" class="form-label small text-secondary-nfs fw-semibold">Username</label>
+                    <input type="text" class="form-control nfs-input" id="username" name="username"
+                        autocomplete="username" minlength="3" placeholder="Choose a unique username" required>
+                </div>
+                <div class="row g-3 mb-3">
+                    <div class="col-sm-6">
+                        <label for="fname" class="form-label small text-secondary-nfs fw-semibold">First Name</label>
+                        <input type="text" class="form-control nfs-input" id="fname" name="fname"
+                            autocomplete="given-name" placeholder="First name" required>
+                    </div>
+                    <div class="col-sm-6">
+                        <label for="lname" class="form-label small text-secondary-nfs fw-semibold">Last Name</label>
+                        <input type="text" class="form-control nfs-input" id="lname" name="lname"
+                            autocomplete="family-name" placeholder="Last name" required>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <label for="email" class="form-label small text-secondary-nfs fw-semibold">Email Address</label>
+                    <input type="email" class="form-control nfs-input" id="email" name="email"
+                        autocomplete="email" placeholder="name@example.com" required>
+                </div>
+                <div class="mb-3">
+                    <label for="pass1" class="form-label small text-secondary-nfs fw-semibold">Password</label>
+                    <div class="input-group">
+                        <input type="password" class="form-control nfs-input" id="pass1" name="pass1"
+                            autocomplete="new-password" placeholder="Choose a strong password" required>
+                        <button type="button" class="btn btn-nfs-ghost btn-sm-nfs" data-toggle-password="pass1" aria-label="Show password">Show</button>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <label for="pass2" class="form-label small text-secondary-nfs fw-semibold">Confirm Password</label>
+                    <input type="password" class="form-control nfs-input" id="pass2" name="pass2"
+                        autocomplete="new-password" placeholder="Enter your password again" required>
+                </div>
+                <button type="submit" class="btn-nfs-primary w-100">Create Account</button>
+            </form>
+            {% else %}
+            <h1 class="h3 text-strong mb-1">Welcome Back</h1>
+            <p class="small text-muted-nfs mb-4">Sign in to your Novfensec account.</p>
+            <form action="{% url 'login' %}" method="post">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label for="loginusername" class="form-label small text-secondary-nfs fw-semibold">Username</label>
+                    <input type="text" class="form-control nfs-input" id="loginusername" name="loginusername"
+                        autocomplete="username" placeholder="Enter your username" required>
+                </div>
+                <div class="mb-4">
+                    <label for="loginpassword" class="form-label small text-secondary-nfs fw-semibold">Password</label>
+                    <div class="input-group">
+                        <input type="password" class="form-control nfs-input" id="loginpassword" name="loginpassword"
+                            autocomplete="current-password" placeholder="Enter your password" required>
+                        <button type="button" class="btn btn-nfs-ghost btn-sm-nfs" data-toggle-password="loginpassword" aria-label="Show password">Show</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-nfs-primary w-100">Login</button>
+            </form>
+            {% endif %}
         </div>
-        <div class="form-group py-2">
-            <label for="fname">First Name</label>
-            <input type="text" class="form-control" id="fname" name="fname" placeholder="Enter Your First Name"
-                required>
-        </div>
-        <div class="form-group py-2">
-            <label for="lname">Last Name</label>
-            <input type="text" class="form-control" id="lname" name="lname" placeholder="Enter Your Last Name" required>
-        </div>
-        <div class="form-group py-2">
-            <label for="email">Email address</label>
-            <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
-        </div>
-        <div class="form-group py-2">
-            <label for="pass1">Choose a password</label>
-            <input type="password" class="form-control" id="pass1" name="pass1" placeholder="Choose Your Password"
-                required>
-        </div>
-        <div class="form-group py-2">
-            <label for="pass2">Confirm Password</label>
-            <input type="password" class="form-control" id="pass2" name="pass2" placeholder="Enter your password again"
-                required>
-        </div>
-        <br>
-        <button type="submit" class="btn btn-outline-success current">Submit</button>
-    </form>
-    {% else %}
-    <h1 class="text-surface">Login Here</h1>
-    <hr>
-    <form action="/login" method="POST"> {% csrf_token %}
-        <div class="form-group py-2">
-            <label for="username">Username</label>
-            <input type="text" class="form-control" id="loginusername" name="loginusername"
-                placeholder="Enter your username " required>
-        </div>
-        <div class="form-group py-2">
-            <label for="pass">Enter your password </label>
-            <input type="password" class="form-control" id="loginpassword" name="loginpassword"
-                placeholder="Enter your password " required>
-        </div>
-        <br>
-        <button type="submit" class="btn btn-outline-success current">Submit</button>
-    </form>
-    {% endif %}
-</div>
+    </div>
+</section>
 {% endblock content %}

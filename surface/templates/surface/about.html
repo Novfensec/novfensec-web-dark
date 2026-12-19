@@ -1,6 +1,158 @@
 {% extends 'surface/surface.html' %}
-{% block about %}current{% endblock about %}
-{% block title %}About{% endblock title %}
-{% block head %}
 {% load static %}
-{% endblock %}
+
+{% block about %}current{% endblock about %}
+{% block title %}About | Novfensec{% endblock title %}
+{% block desc %}Background, tech stack, and timeline for Kartavya Shukla (Novfensec).{% endblock desc %}
+
+{% block external %}
+<section class="page-hero">
+    <img src="{% static 'surface/img/surfaceB.jpg' %}" alt="" class="page-hero-img" aria-hidden="true">
+    <div class="container">
+        <div class="section-eyebrow">About Novfensec</div>
+        <h1 class="hero-title mb-2" style="font-size: clamp(2rem, 4vw, 3rem);">{{ site_meta.owner }}</h1>
+        <p class="hero-lead mb-0">
+            Systems and software engineer maintaining open-source C, C++, and Python tooling.
+        </p>
+    </div>
+</section>
+{% endblock external %}
+
+{% block content %}
+<section class="py-5">
+    <div class="container">
+        <div class="row g-4 align-items-stretch">
+            <div class="col-lg-7">
+                <div class="nfs-card p-4 p-md-5">
+                    <div class="section-eyebrow">Background</div>
+                    <h2 class="h3 text-strong mb-3">Started with Django in 2020. Now mostly C, C++, and Python tooling.</h2>
+                    <p class="text-secondary-nfs">
+                        I started <strong class="text-strong">Novfensec</strong> around 2020 while learning
+                        Python, web development, and Django. The original repo
+                        (<a href="{{ site_meta.orig_repo_url }}" target="_blank" rel="noopener noreferrer">novfensec-web</a>)
+                        was where I posted tutorials, small projects, and YouTube demos.
+                    </p>
+                    <p class="text-secondary-nfs">
+                        Over time my work moved lower down the stack into
+                        <strong class="text-strong">C/C++ native extensions for Python</strong>:
+                        embedding Chromium with <code>pybindcef</code>, hardware-accelerated media with
+                        <code>VideoNative</code>, and Kivy UI tooling with <code>CarbonKivy</code> and
+                        <code>KvDeveloper</code>.
+                    </p>
+                    <p class="text-secondary-nfs mb-4">
+                        Current focus includes the
+                        <a href="https://github.com/Novfensec/nth" target="_blank" rel="noopener noreferrer">nth</a>
+                        UEFI bootloader in C and
+                        <a href="https://github.com/kivy-school/ksproject" target="_blank" rel="noopener noreferrer">ksproject</a>,
+                        which provides a full Android AGP build toolchain with a Windows build toolchain in development.
+                    </p>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a href="{% url 'portfolio' %}" class="btn-nfs-primary">
+                            <span>View Portfolio</span>
+                            {% include 'surface/_icon.html' with name='arrow-right' size='16' %}
+                        </a>
+                        <a href="{% url 'contact' %}" class="btn-nfs-secondary">Get in Touch</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="nfs-card p-4">
+                    <div class="d-flex align-items-center gap-3 mb-4">
+                        <img src="{% static 'surface/img/favicon.png' %}" alt="Novfensec mark" width="56" height="56"
+                            class="rounded-3" style="border: 1px solid var(--border-accent);">
+                        <div>
+                            <h2 class="h5 text-strong mb-0">{{ site_meta.owner }}</h2>
+                            <div class="small font-mono text-cg">@Novfensec</div>
+                        </div>
+                    </div>
+                    <img src="{% static 'surface/images/Novfensec.png' %}" alt="Novfensec wordmark"
+                        class="img-fluid rounded-2 mb-4" style="border: 1px solid var(--border-subtle);">
+                    <dl class="row small mb-0 gy-2">
+                        <dt class="col-4 text-muted-nfs">Focus</dt>
+                        <dd class="col-8 text-secondary-nfs mb-0">Systems, Bootloaders, C++/Python, Cross-Platform UI</dd>
+                        <dt class="col-4 text-muted-nfs">Founded</dt>
+                        <dd class="col-8 text-secondary-nfs mb-0">{{ site_meta.founded_year }}</dd>
+                        <dt class="col-4 text-muted-nfs">Email</dt>
+                        <dd class="col-8 mb-0"><a href="mailto:{{ site_meta.email }}">{{ site_meta.email }}</a></dd>
+                        <dt class="col-4 text-muted-nfs">GitHub</dt>
+                        <dd class="col-8 mb-0"><a href="{{ site_meta.github_url }}" target="_blank" rel="noopener noreferrer">github.com/Novfensec</a></dd>
+                        <dt class="col-4 text-muted-nfs">Original</dt>
+                        <dd class="col-8 mb-0"><a href="{{ site_meta.orig_repo_url }}" target="_blank" rel="noopener noreferrer">novfensec-web</a></dd>
+                    </dl>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-4" id="skills">
+    <div class="container">
+        <div class="mb-4">
+            <div class="section-eyebrow">Core Competencies</div>
+            <h2 class="section-title">Languages, Domains &amp; Toolchains</h2>
+        </div>
+        <div class="row g-4">
+            {% for group in skill_groups %}
+            <div class="col-md-6">
+                <div class="nfs-card">
+                    <div class="d-flex align-items-center gap-3 mb-3">
+                        <div class="icon-tile">
+                            {% include 'surface/_icon.html' with name=group.icon size='20' %}
+                        </div>
+                        <h3 class="h5 text-strong mb-0">{{ group.title }}</h3>
+                    </div>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for item in group.items %}
+                        <span class="tech-pill">{{ item }}</span>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-5" id="timeline">
+    <div class="container">
+        <div class="mb-4">
+            <div class="section-eyebrow">Journey</div>
+            <h2 class="section-title">Novfensec Timeline</h2>
+        </div>
+        <div class="nfs-card p-4 p-md-5">
+            <div class="timeline">
+                {% for entry in timeline %}
+                <div class="timeline-item">
+                    <span class="timeline-dot" aria-hidden="true"></span>
+                    <div class="timeline-year mb-1">{{ entry.year }}</div>
+                    <h3 class="h5 text-strong mb-1">{{ entry.title }}</h3>
+                    <p class="text-secondary-nfs small mb-0">{{ entry.description }}</p>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-3">
+    <div class="container">
+        <div class="cta-banner">
+            <div class="row align-items-center g-3">
+                <div class="col-lg-7">
+                    <h2 class="h3 text-strong mb-1">Support Open Source</h2>
+                    <p class="text-secondary-nfs mb-0">All repos stay public. Optional sponsorship helps cover maintenance time.</p>
+                </div>
+                <div class="col-lg-5 d-flex flex-wrap gap-2 justify-content-lg-end">
+                    {% for item in support_links %}
+                    <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="btn-nfs-secondary btn-sm-nfs">
+                        <span>{{ item.name }}</span>
+                        {% include 'surface/_icon.html' with name='arrow-up-right' size='14' %}
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock content %}

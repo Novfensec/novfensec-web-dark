@@ -1,0 +1,118 @@
+<h2>TkModule: A Simpler Way to Use Tkinter</h2>
+<p>
+    Tkinter ships with Python for basic desktop GUIs, though its standard API gets verbose quickly.
+    <strong>TkModule</strong> wraps common Tkinter setup and widgets with shorter helpers, taking cues from KivyMD.
+</p>
+<pre><code>pip install tkmodule</code></pre>
+
+<h2>The Beginning: Setting Up the Main Window</h2>
+<p>
+    We start by creating the parent window using TkModule&rsquo;s <code>createTk()</code> helper and configuring
+    its title and fullscreen layout with minimal code:
+</p>
+<pre><code>from tkmodule.tkmodule import *
+from tkinter import font
+from tkinter.filedialog import askopenfilename, asksaveasfilename
+from tkinter.messagebox import showinfo
+import os
+
+# Parent Window
+root = createTk()
+root.Window(title="Untitled - Notepad", fullscreen=True)</code></pre>
+<p>
+    <code>createTk()</code> initializes the underlying Tkinter root while <code>root.Window()</code> sets the
+    window title and display properties.
+</p>
+
+<h2>Core Functionality: New, Save, Open, Quit &amp; About</h2>
+
+<h3>The New Function: Starting Afresh</h3>
+<pre><code>file = None
+def New():
+    global file
+    root.tk.title("Untitled - Notepad")
+    file = None
+    root.Textvar.delete(1.0, END)</code></pre>
+<p>
+    Selecting <em>New</em> resets the window title, clears the tracked file path, and empties the text area.
+</p>
+
+<h3>The Save Function: Preserving Your Work</h3>
+<pre><code>def Save():
+    global file
+    if file is None:
+        file = asksaveasfilename(
+            initialfile="Untitled - Notepad.txt",
+            defaultextension=".txt",
+            filetypes=[("All Files", "*.*"), ("Text Documents", "*.txt")],
+        )
+        if file == "":
+            file = None
+        else:
+            with open(file, "w", encoding="utf-8") as f:
+                f.write(root.Textvar.get(1.0, END))
+            root.tk.title(os.path.basename(file) + " - Notepad")
+    else:
+        with open(file, "w", encoding="utf-8") as f:
+            f.write(root.Textvar.get(1.0, END))</code></pre>
+<p>
+    If no document path is tracked yet, the user picks a destination via the file dialog; otherwise changes are
+    written straight back to the open file.
+</p>
+
+<h3>The Open Function: Loading Existing Documents</h3>
+<pre><code>def Open():
+    global file
+    file = askopenfilename(
+        defaultextension=".txt",
+        filetypes=[("Text Documents", "*.txt")],
+    )
+    if file == "":
+        file = None
+    else:
+        root.tk.title(os.path.basename(file) + " - Notepad")
+        root.Textvar.delete(1.0, END)
+        with open(file, "r", encoding="utf-8") as f:
+            root.Textvar.insert(1.0, f.read())</code></pre>
+
+<h3>Quit &amp; About</h3>
+<pre><code>def Quit():
+    root.Quit()
+
+def About():
+    showinfo(title="Notepad", message="Notepad by Novfensec Inc.")</code></pre>
+
+<h2>Menu Bar: Adding Interactivity</h2>
+<p>
+    TkModule&rsquo;s <code>Menubars</code> class wires each action cleanly into File and Help menus:
+</p>
+<pre><code># Menubar
+menubar = Menubars(root)
+
+# File menu
+menubar.createMenu()
+menubar.addCmd(label="New", command=New)
+menubar.addCmd(label="Open", command=Open)
+menubar.addCmd(label="Save", command=Save)
+menubar.nav.add_separator()
+menubar.addCmd(label="Exit", command=Quit)
+menubar.addHead(label="File")
+
+# Help menu
+menubar.createMenu()
+menubar.addCmd(label="About Notepad", command=About)
+menubar.addHead(label="Help")
+
+menubar.view()</code></pre>
+
+<h2>Text Area &amp; Running the App</h2>
+<pre><code>Textfont = font.Font(family="Trebuchet-MS", size=18)
+root.textarea(scroll=True, fill=BOTH, expand=True, border=5, relief=FLAT, font=Textfont)
+
+root.Run()</code></pre>
+<p>
+    With those lines in place, <code>root.Run()</code> starts the main event loop and opens the Notepad window.
+</p>
+<p class="small text-muted-nfs mb-0">
+    <em>Migrated from the original <a href="{{ site_meta.orig_repo_url }}" target="_blank" rel="noopener noreferrer">novfensec-web</a> archive (published March 24, 2022).</em>
+</p>

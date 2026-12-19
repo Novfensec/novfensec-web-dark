@@ -1,135 +1,333 @@
-from django.shortcuts import render,redirect,HttpResponse
+from __future__ import annotations
+
+from django.conf import settings
 from django.contrib import messages
+from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.models import User
-from django.contrib.auth import authenticate,login,logout
+from django.contrib.auth.password_validation import validate_password
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
+from django.http import HttpResponse
+from django.shortcuts import redirect, render
+from django.utils.http import url_has_allowed_host_and_scheme
+
+from .data import (
+    FOCUS_AREAS,
+    HERO_SLIDES,
+    POSTS,
+    PROJECT_CATEGORIES,
+    PROJECTS,
+    SITE_META,
+    SKILL_GROUPS,
+    SUPPORT_LINKS,
+    TIMELINE,
+)
 from .models import Contact
 
-# Create your views here.
+ERROR_DETAILS = {
+    "400": {
+        "title": "Bad Request",
+        "message": "The server could not understand that request. Check the link and try again.",
+    },
+    "403": {
+        "title": "Access Denied",
+        "message": "You do not have permission to view this page.",
+    },
+    "404": {
+        "title": "Page Not Found",
+        "message": "That route does not exist on Novfensec. It may have moved during the site refresh.",
+    },
+    "500": {
+        "title": "Server Error",
+        "message": "Something went wrong on our side. Please try again in a moment.",
+    },
+}
+
+
+def _safe_redirect(request, fallback: str = "home"):
+    referer = request.META.get("HTTP_REFERER")
+    if referer and url_has_allowed_host_and_scheme(
+        referer,
+        allowed_hosts={request.get_host()},
+        require_https=request.is_secure(),
+    ):
+        return redirect(referer)
+    return redirect(fallback)
+
+
+def _render_error(request, code: str, status: int):
+    info = ERROR_DETAILS.get(code, ERROR_DETAILS["404"])
+    context = {
+        "error": code,
+        "error_title": info["title"],
+        "error_message": info["message"],
+    }
+    return render(request, "surface/error.html", context, status=status)
+
+
 def surface(request):
-    return render(request, "surface/startup.html")
+    featured_projects = [project for project in PROJECTS if project["featured"]]
+    context = {
+        "hero_slides": HERO_SLIDES,
+        "focus_areas": FOCUS_AREAS,
+        "featured_projects": featured_projects,
+        "latest_posts": POSTS[:3],
+    }
+    return render(request, "surface/startup.html", context)
+
 
 def about(request):
-    return render(request, "surface/about.html")
+    context = {
+        "skill_groups": SKILL_GROUPS,
+        "timeline": TIMELINE,
+        "support_links": SUPPORT_LINKS,
+        "focus_areas": FOCUS_AREAS,
+    }
+    return render(request, "surface/about.html", context)
+
 
 def portfolio(request):
-    return render(request, "surface/portfolio.html")
+    selected = request.GET.get("category", "all").strip().lower()
+    valid_slugs = {cat["slug"] for cat in PROJECT_CATEGORIES}
+    if selected not in valid_slugs:
+        selected = "all"
+    context = {
+        "projects": PROJECTS,
+        "categories": PROJECT_CATEGORIES,
+        "selected_category": selected,
+        "support_links": SUPPORT_LINKS,
+    }
+    return render(request, "surface/portfolio.html", context)
+
+
+def blog(request):
+    context = {"posts": POSTS}
+    return render(request, "surface/blog.html", context)
+
+
+def blog_post(request, slug: str):
+    post = next((item for item in POSTS if item["slug"] == slug), None)
+    if not post:
+        return _render_error(request, "404", status=404)
+    return render(request, "surface/blog_post.html", {"post": post})
+
+
+def sponsor(request):
+    return render(request, "surface/sponsor.html", {"support_links": SUPPORT_LINKS})
+
+
+def github_sponsors(request):
+    return redirect(SITE_META["sponsors_url"])
+
+
+def paypal(request):
+    return redirect(SITE_META["paypal_url"])
+
+
+def privacy(request):
+    return render(request, "surface/legal.html", {"doc": "privacy"})
+
+
+def terms(request):
+    return render(request, "surface/legal.html", {"doc": "terms"})
+
+
+def robots(request):
+    site_url = getattr(settings, "SITE_URL", SITE_META["site_url"]).rstrip("/")
+    body = f"User-agent: *\nAllow: /\n\nSitemap: {site_url}/sitemap.xml\n"
+    return HttpResponse(body, content_type="text/plain; charset=utf-8")
+
+
+def sitemap(request):
+    site_url = getattr(settings, "SITE_URL", SITE_META["site_url"]).rstrip("/")
+    paths = [
+        "/",
+        "/portfolio/",
+        "/about/",
+        "/blog/",
+        "/contact/",
+        "/sponsor/",
+        "/privacy/",
+        "/terms/",
+        *[f"/blog/{post['slug']}/" for post in POSTS],
+    ]
+    urls_xml = "\n".join(
+        f"  <url><loc>{site_url}{path}</loc></url>" for path in paths
+    )
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>\n'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+        f"{urls_xml}\n"
+        "</urlset>\n"
+    )
+    return HttpResponse(xml, content_type="application/xml; charset=utf-8")
 
 
 def github(request):
-    return redirect("https://www.github.com/novfensec")
+    return redirect(SITE_META["github_url"])
+
 
 def codepen(request):
-    return redirect("https://www.codepen.io/novfensec")
+    return redirect(SITE_META["codepen_url"])
+
 
 def channel(request):
-    return redirect("https://www.youtube.com/c/NovfensecInc/?sub_confirmation=1")
+    return redirect(SITE_META["youtube_sub_url"])
+
 
 def stackoverflow(request):
-    return redirect("https://stackoverflow.com/users/16486510/novfensec")
+    return redirect(SITE_META["stackoverflow_url"])
+
+
+def linkedin(request):
+    return redirect(SITE_META["linkedin_url"])
+
+
+def pypi(request):
+    return redirect(SITE_META["pypi_url"])
+
+
+def reddit(request):
+    return redirect(SITE_META["reddit_url"])
+
+
+def discord(request):
+    return redirect(SITE_META["discord_url"])
+
 
 def contact(request):
-    if request.method=="POST":
-        name = request.POST.get('name', '')
-        email = request.POST.get('email', '')
-        phone = request.POST.get('phone', '')
-        message = request.POST.get('message', '')
-        if not name or not email or not phone or not message:
-            messages.error(request, "Invalid response...")
-        else:
-            c = Contact(name=name, email=email, phone=phone, message=message)
-            c.save()
-            messages.success(request, "Your Response Has Been Recorded. I'll get back to you later.")
-    return render(request,'surface/contact.html')
+    form_data = {"name": "", "email": "", "phone": "", "message": ""}
+    if request.method == "POST":
+        name = request.POST.get("name", "").strip()
+        email = request.POST.get("email", "").strip()
+        phone = request.POST.get("phone", "").strip()
+        message = request.POST.get("message", "").strip()
+        form_data = {"name": name, "email": email, "phone": phone, "message": message}
 
-def errora(request,exception):
-    context={'error':'404'}
-    return render(request,'surface/error.html', context)
-    
-def errorb(request,exception):
-    context={'error':'400'}
-    return render(request,'surface/error.html', context)
-    
-def errorc(request,exception):
-    context={'error':'403'}
-    return render(request,'surface/error.html', context)
-    
-def errord(request,exception=None):
-    context={'error':'500'}
-    return render(request,'surface/error.html', context)
+        if not name or not email or not message:
+            messages.error(request, "Please fill in your name, email address, and message.")
+        elif len(name) > 70 or len(phone) > 70:
+            messages.error(request, "Name and phone fields must be 70 characters or fewer.")
+        else:
+            try:
+                validate_email(email)
+            except ValidationError:
+                messages.error(request, "Please enter a valid email address.")
+            else:
+                Contact.objects.create(
+                    name=name,
+                    email=email,
+                    phone=phone,
+                    message=message,
+                )
+                messages.success(
+                    request,
+                    "Your message has been recorded. I'll get back to you soon.",
+                )
+                return redirect("contact")
+    return render(request, "surface/contact.html", {"form_data": form_data})
+
+
+def errora(request, exception):
+    return _render_error(request, "404", status=404)
+
+
+def errorb(request, exception):
+    return _render_error(request, "400", status=400)
+
+
+def errorc(request, exception):
+    return _render_error(request, "403", status=403)
+
+
+def errord(request, exception=None):
+    return _render_error(request, "500", status=500)
+
 
 def handlrSignUp(request):
-    if request.method=="POST":
-        # Get the post parameters
-        username=request.POST['username']
-        email=request.POST['email']
-        fname=request.POST['fname']
-        lname=request.POST['lname']
-        pass1=request.POST['pass1']
-        pass2=request.POST['pass2']
+    if request.user.is_authenticated:
+        return redirect("home")
 
-        # check for errorneous input
-        if len(username)<3:
-            messages.info(request, " Your user name must be under 3 characters")
-            return redirect(request.META.get('HTTP_REFERER'))
+    if request.method == "POST":
+        username = request.POST.get("username", "").strip()
+        email = request.POST.get("email", "").strip()
+        fname = request.POST.get("fname", "").strip()
+        lname = request.POST.get("lname", "").strip()
+        pass1 = request.POST.get("pass1", "")
+        pass2 = request.POST.get("pass2", "")
 
-        elif not username.isalnum():
-            messages.info(request, " User name should only contain letters and numbers")
-            return redirect(request.META.get('HTTP_REFERER'))
-            
-        elif (pass1!= pass2):
-            messages.error(request, " Passwords do not match")
-            return redirect(request.META.get('HTTP_REFERER'))
-        
-        elif User.objects.filter(username=username).exists():
-            messages.info(request,"A user already exists with same Username. Please try another Username.")
-            return redirect(request.META.get('HTTP_REFERER'))
-        
-        elif User.objects.filter(email=email).exists():
-            messages.info(request,"A user already exists with same Email-Id. Please try another Email-Id.")
-            return redirect(request.META.get('HTTP_REFERER'))
-            
-        else:
-            myuser = User(username=username, email=email, first_name=fname, last_name=lname)
-            myuser.set_password(pass1)
-            myuser.save()
-            user=authenticate(username= username, password= pass1)
-            login(request, user)
-            messages.success(request, " Your Account has been successfully created")
-            return redirect(request.META.get('HTTP_REFERER'))
+        if len(username) < 3:
+            messages.error(request, "Username must be at least 3 characters long.")
+            return redirect("signup")
 
-    else:
-        if request.user.is_authenticated:
-            return redirect("/")
-        else:
-            context={'signup':'current','display':True}
-            return render(request, "surface/authenticate.html",context)
-        
-    return redirect(request.META.get('HTTP_REFERER'))
+        if not username.isalnum():
+            messages.error(request, "Username should only contain letters and numbers.")
+            return redirect("signup")
+
+        try:
+            validate_email(email)
+        except ValidationError:
+            messages.error(request, "Please enter a valid email address.")
+            return redirect("signup")
+
+        if pass1 != pass2:
+            messages.error(request, "Passwords do not match.")
+            return redirect("signup")
+
+        if User.objects.filter(username__iexact=username).exists():
+            messages.error(request, "That username is already taken. Please choose another.")
+            return redirect("signup")
+
+        if User.objects.filter(email__iexact=email).exists():
+            messages.error(request, "An account with that email already exists.")
+            return redirect("signup")
+
+        try:
+            validate_password(pass1)
+        except ValidationError as exc:
+            for err in exc.messages:
+                messages.error(request, err)
+            return redirect("signup")
+
+        myuser = User.objects.create_user(
+            username=username,
+            email=email,
+            password=pass1,
+            first_name=fname,
+            last_name=lname,
+        )
+        login(request, myuser)
+        messages.success(request, "Your account has been created. Welcome to Novfensec!")
+        return redirect("home")
+
+    return render(request, "surface/authenticate.html", {"signup": "current", "display": True})
+
 
 def handlrLogin(request):
-    if request.method=="POST":
-        # Get the post parameters
-        loginusername=request.POST['loginusername']
-        loginpassword=request.POST['loginpassword']
+    if request.user.is_authenticated:
+        return redirect("home")
 
-        user=authenticate(username= loginusername, password= loginpassword)
+    if request.method == "POST":
+        loginusername = request.POST.get("loginusername", "").strip()
+        loginpassword = request.POST.get("loginpassword", "")
+        if not loginusername or not loginpassword:
+            messages.error(request, "Please enter both username and password.")
+            return redirect("login")
+
+        user = authenticate(request, username=loginusername, password=loginpassword)
         if user is not None:
             login(request, user)
-            messages.success(request, "Successfully Logged In.")
-            return redirect(request.META.get('HTTP_REFERER'))
-        else:
-            messages.error(request, "Invalid credentials! Please try again")
-            return redirect(request.META.get('HTTP_REFERER'))
-    else:
-        if request.user.is_authenticated:
-            return redirect("/")
-        else:
-            context={'login':'current','display':False}
-            return render(request, "surface/authenticate.html",context)
+            messages.success(request, "Successfully logged in.")
+            return redirect("home")
 
-    return redirect("/")
+        messages.error(request, "Invalid credentials. Please try again.")
+        return redirect("login")
+
+    return render(request, "surface/authenticate.html", {"login": "current", "display": False})
+
 
 def handlrLogout(request):
-    logout(request)
-    messages.success(request, "Successfully logged out.")
-    return redirect(request.META.get('HTTP_REFERER'))
+    if request.method == "POST":
+        logout(request)
+        messages.success(request, "Successfully logged out.")
+    return _safe_redirect(request, fallback="home")

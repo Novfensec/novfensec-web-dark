@@ -1,10 +1,22 @@
 {% extends 'surface/surface.html' %}
-{% block title %}Novfensec-Error{% endblock title %}
+
+{% block title %}Error {{ error|default:'404' }} | Novfensec{% endblock title %}
+
 {% block content %}
-<br>
-<div class="container mx-auto my-4 hover-box text-center py-5 shadow-lg">
-    <h1 class="display-1 pb-3 text-cg">Error <b>{{error}}</b></h1>
-    <p class="lead py-1 text-light">Please Try Different Urls!</p>
-    <p class="py-1 text-light">Go Back to <a href="{% url 'home' %}" class="text-cg">Home</a></p>
-</div>
+<section class="py-5">
+    <div class="container d-flex justify-content-center">
+        <div class="nfs-card p-5 text-center" style="max-width: 34rem; width: 100%;">
+            <div class="section-eyebrow">Status Code</div>
+            <h1 class="display-1 fw-bold text-cg mb-2">{{ error|default:'404' }}</h1>
+            <h2 class="h4 text-strong mb-2">{{ error_title|default:'Page Not Found' }}</h2>
+            <p class="text-secondary-nfs mb-4">
+                {{ error_message|default:'That route does not exist on Novfensec. Try heading back home or browsing the portfolio.' }}
+            </p>
+            <div class="d-flex flex-wrap justify-content-center gap-2">
+                <a href="{% url 'home' %}" class="btn-nfs-primary">Go Home</a>
+                <a href="{% url 'portfolio' %}" class="btn-nfs-secondary">View Portfolio</a>
+            </div>
+        </div>
+    </div>
+</section>
 {% endblock content %}

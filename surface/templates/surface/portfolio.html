@@ -1,90 +1,153 @@
 {% extends 'surface/surface.html' %}
-{% block portfolio %}current{% endblock portfolio %}
-{% block title %}Portfolio{% endblock title %}
-{% block head %}
 {% load static %}
-<style>
-    .hero-image {
-        background-image: linear-gradient(rgba(142, 136, 136, 0.1), rgb(0, 0, 0)),
-        url("{% static 'surface/img/5.jpg' %}");
-        height: 23rem;
-        background-position: center;
-        background-repeat: no-repeat;
-        background-size: cover;
-        position: relative;
-    }
 
-    .hero-text {
-        text-align: center;
-        position: relative;
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%, -50%);
-        color: white;
-    }
-</style>
-{% endblock head %}
+{% block portfolio %}current{% endblock portfolio %}
+{% block title %}Portfolio | Novfensec{% endblock title %}
+{% block desc %}Explore open-source projects, Python packages, UEFI bootloaders, and developer profiles by Kartavya Shukla (Novfensec).{% endblock desc %}
+
 {% block external %}
-{% load static %}
-<div class="hero-image">
-    <div class="hero-text">
-        <span class="display-4"><i>Welcome to NOVFENSEC</i></span>
+<section class="page-hero">
+    <img src="{% static 'surface/img/surfaceC.jpg' %}" alt="" class="page-hero-img" aria-hidden="true">
+    <div class="container">
+        <div class="section-eyebrow">Portfolio &amp; Ecosystem</div>
+        <h1 class="hero-title mb-2" style="font-size: clamp(2rem, 4vw, 3rem);">Projects &amp; Profiles</h1>
+        <p class="hero-lead mb-0">
+            UEFI bootloaders, C++/Python bindings, Android/Windows build toolchains,
+            UI libraries, and early 2020 web projects.
+        </p>
     </div>
-</div>
+</section>
 {% endblock external %}
+
 {% block content %}
-<div class="container hover-box text-white rounded p-4">
-    <h1 class="display-4 p-3 text-cg">Follow Me on my Social Media Platforms!</h1>
-    <p class="lead">Below are the links for All the project Repositories on My GitHub and Codepen profiles!</p>
-    <hr class="my-4">
-    <p class="lead">Get all the tutorials and Learn from Me on my YouTube
-        Channel.</p>
-    <a class="btn btn-outline-success current btn-lg" href="{% url 'channel' %}" role="button">Subscribe Now!</a>
-</div>
-<br>
-<div class="container-md text-cg p-3">
-    <div class="row row-cols-1 row-cols-md-2 g-4">
-        <div class="col">
-            <div class="card hover-box">
-                <img src="{% static 'surface/images/GitHub.png' %}" class="card-img-top" alt="Novfensec-Github">
-                <div class="card-body">
-                    <h5 class="card-title">Follow Me On GitHub</h5>
-                    <p class="card-text">Get all the Source Codes in my Github profile.</p>
-                    <a href="{% url 'github' %}" class="btn btn-outline-success current stretched-link">MY Github</a>
-                </div>
+<section class="py-5">
+    <div class="container">
+        <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3 mb-4">
+            <div class="filter-bar" role="group" aria-label="Filter projects by category">
+                {% for cat in categories %}
+                <button type="button" class="filter-pill {% if selected_category == cat.slug %}active{% endif %}"
+                    data-filter-category="{{ cat.slug }}"
+                    aria-pressed="{% if selected_category == cat.slug %}true{% else %}false{% endif %}">
+                    {{ cat.label }}
+                </button>
+                {% endfor %}
+            </div>
+            <div class="d-flex align-items-center gap-2">
+                <input type="search" id="projectSearch" class="form-control nfs-input"
+                    style="max-width: 16rem;" placeholder="Filter projects..." aria-label="Filter projects by keyword">
             </div>
         </div>
-        <div class="col">
-            <div class="card hover-box">
-                <img src="{% static 'surface/images/code.png' %}" class="card-img-top" alt="Novfensec-Codepen">
-                <div class="card-body">
-                    <h5 class="card-title">Follow Me On Codepen</h5>
-                    <p class="card-text">Get all the Html,Css,Js Source Codes in my Codepen profile.</p>
-                    <a href="{% url 'codepen' %}" class="btn btn-outline-success current stretched-link">MY Codepen</a>
-                </div>
+
+        <p id="projectCount" class="small text-muted-nfs mb-3">Showing {{ projects|length }} of {{ projects|length }} projects</p>
+
+        <div id="projectGrid" class="row g-4" data-initial-category="{{ selected_category }}">
+            {% for project in projects %}
+            <div class="col-md-6 col-lg-4"
+                data-project-card
+                data-category="{{ project.category }}"
+                data-search="{{ project.name }} {{ project.tagline }} {{ project.description }} {{ project.category_label }} {{ project.stack|join:' ' }}">
+                <article class="nfs-card">
+                    <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                        <div class="icon-tile">
+                            {% include 'surface/_icon.html' with name=project.icon size='20' %}
+                        </div>
+                        <div class="d-flex flex-wrap justify-content-end gap-1">
+                            {% if project.status %}
+                            <span class="tech-pill">{{ project.status }}</span>
+                            {% endif %}
+                            <span class="project-category-badge">{{ project.category_label }}</span>
+                        </div>
+                    </div>
+                    <h2 class="h5 text-strong mb-1">{{ project.name }}</h2>
+                    <p class="small text-cg mb-2">{{ project.tagline }}</p>
+                    <p class="small text-secondary-nfs mb-3 flex-grow-1">{{ project.description }}</p>
+                    <div class="d-flex flex-wrap gap-1 mb-3">
+                        {% for tech in project.stack %}
+                        <span class="tech-pill">{{ tech }}</span>
+                        {% endfor %}
+                    </div>
+                    <div class="d-flex flex-wrap gap-2 pt-2 border-top" style="border-color: var(--border-subtle) !important;">
+                        {% if project.repo_url %}
+                        <a href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer" class="btn-nfs-secondary btn-sm-nfs">
+                            {% include 'surface/_icon.html' with name='github' size='14' %}
+                            <span>Source Code</span>
+                        </a>
+                        {% endif %}
+                        {% if project.package_url %}
+                        <a href="{{ project.package_url }}" target="_blank" rel="noopener noreferrer" class="btn-nfs-ghost btn-sm-nfs">
+                            <span>{{ project.package_label|default:'Open Link' }}</span>
+                            {% include 'surface/_icon.html' with name='arrow-up-right' size='14' %}
+                        </a>
+                        {% endif %}
+                    </div>
+                </article>
             </div>
+            {% endfor %}
         </div>
-        <div class="col">
-            <div class="card hover-box">
-                <img src="{% static 'surface/images/YouTube.jpg' %}" class="card-img-top" alt="Novfensec-YouTube">
-                <div class="card-body">
-                    <h5 class="card-title">Follow Me On YouTube</h5>
-                    <p class="card-text">Get all the tutorials on my Youtube Channel.</p>
-                    <a href="{% url 'channel' %}" class="btn btn-outline-success current stretched-link">MY Channel</a>
-                </div>
-            </div>
-        </div>
-        <div class="col">
-            <div class="card hover-box">
-                <img src="{% static 'surface/images/StackOverflow.jpg' %}" class="card-img-top"
-                    alt="Novfensec-StackOverflow">
-                <div class="card-body">
-                    <h5 class="card-title">Follow Me On Stack Overflow</h5>
-                    <p class="card-text">Get solutions to some questions answered by me.</p>
-                    <a href="{% url 'stackoverflow' %}" class="btn btn-outline-success current stretched-link">MY StackOverflow</a>
-                </div>
+
+        <div id="projectEmpty" class="nfs-card text-center py-5 mt-3" hidden>
+            <p class="text-secondary-nfs mb-2">No projects match that filter.</p>
+            <div>
+                <button type="button" class="btn-nfs-secondary btn-sm-nfs" data-filter-category="all">Show All Projects</button>
             </div>
         </div>
     </div>
-</div>
-{% endblock %}
+</section>
+
+<section class="py-4" id="profiles">
+    <div class="container">
+        <div class="mb-4">
+            <div class="section-eyebrow">Connect Everywhere</div>
+            <h2 class="section-title">Social &amp; Developer Profiles</h2>
+            <p class="text-secondary-nfs mb-0">Find source code, packages, tutorials, and community spaces across platforms.</p>
+        </div>
+
+        <div class="row g-3">
+            {% for social in social_links %}
+            <div class="col-sm-6 col-lg-3">
+                <a href="{{ social.url }}" target="_blank" rel="noopener noreferrer" class="nfs-card text-reset">
+                    <div class="d-flex align-items-center justify-content-between mb-3">
+                        <div class="icon-tile">
+                            {% include 'surface/_icon.html' with name=social.slug size='20' %}
+                        </div>
+                        <span class="text-muted-nfs">{% include 'surface/_icon.html' with name='arrow-up-right' size='16' %}</span>
+                    </div>
+                    <h3 class="h6 text-strong mb-0">{{ social.name }}</h3>
+                    <div class="small font-mono text-cg mb-2">{{ social.handle }}</div>
+                    <p class="small text-secondary-nfs mb-0">{{ social.description }}</p>
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<section class="py-5" id="support">
+    <div class="container">
+        <div class="cta-banner">
+            <div class="mb-4">
+                <div class="section-eyebrow">Open Source</div>
+                <h2 class="section-title mb-1">Support Novfensec</h2>
+                <p class="text-secondary-nfs mb-0">If any of these tools or tutorials saved you time, you can support maintenance here.</p>
+            </div>
+            <div class="row g-3">
+                {% for item in support_links %}
+                <div class="col-md-6">
+                    <a href="{{ item.url }}" target="_blank" rel="noopener noreferrer" class="nfs-card support-subcard text-reset">
+                        <div class="d-flex align-items-center justify-content-between gap-2 mb-2">
+                            <span class="d-inline-flex align-items-center gap-2 text-cg">
+                                {% include 'surface/_icon.html' with name=item.slug size='18' %}
+                                <span class="fw-semibold text-strong">{{ item.name }}</span>
+                            </span>
+                            <span class="text-muted-nfs">{% include 'surface/_icon.html' with name='arrow-up-right' size='15' %}</span>
+                        </div>
+                        <div class="small font-mono text-cg mb-1">{{ item.handle }}</div>
+                        <p class="small text-secondary-nfs mb-0">{{ item.description }}</p>
+                    </a>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock content %}
