@@ -1143,7 +1143,7 @@ body.has-support-banner .site-footer {
 
 @page {
     size: A4;
-    margin: 12mm;
+    margin: 11mm 13mm;
 }
 
 @media print {
@@ -1155,6 +1155,9 @@ body.has-support-banner .site-footer {
         background-image: none !important;
         color: #111827 !important;
         color-scheme: light !important;
+        font-family: Arial, Helvetica, sans-serif !important;
+        font-size: 9.6pt !important;
+        line-height: 1.38 !important;
     }
 
     .site-header,
@@ -1183,45 +1186,70 @@ body.has-support-banner .site-footer {
         border-radius: 0 !important;
     }
 
-    .cv-sheet .text-strong,
-    .cv-sheet h1,
+    .cv-sheet h1 {
+        font-family: Arial, Helvetica, sans-serif !important;
+        font-size: 18pt !important;
+        color: #000000 !important;
+        letter-spacing: 0 !important;
+    }
+
     .cv-sheet h2,
     .cv-sheet h3,
-    .cv-sheet strong {
+    .cv-sheet strong,
+    .cv-sheet .text-strong {
+        font-family: Arial, Helvetica, sans-serif !important;
         color: #000000 !important;
+        letter-spacing: 0 !important;
+    }
+
+    .cv-sheet h3 {
+        font-size: 9.8pt !important;
     }
 
     .cv-sheet .text-secondary-nfs,
     .cv-sheet .text-muted-nfs,
     .cv-sheet p,
     .cv-sheet li,
-    .cv-sheet div {
+    .cv-sheet div,
+    .cv-date {
         color: #1f2937 !important;
+        font-size: 9.2pt !important;
     }
 
-    .cv-sheet .text-cg,
     .cv-heading {
-        color: #0a5c20 !important;
+        font-family: Arial, Helvetica, sans-serif !important;
+        font-size: 9.5pt !important;
+        font-weight: 700 !important;
+        color: #000000 !important;
+        border-bottom: 1px solid #111827 !important;
+        padding-bottom: 2px !important;
+        margin-bottom: 5px !important;
     }
 
-    .cv-heading,
     .cv-header {
-        border-color: #cbd5e1 !important;
+        border-bottom: 1.5px solid #000000 !important;
+        padding-bottom: 7px !important;
+        margin-bottom: 9px !important;
     }
 
     .cv-sheet a {
-        color: #0a3255 !important;
+        color: #000000 !important;
         text-decoration: none !important;
     }
 
+    .cv-url {
+        font-size: 8.6pt !important;
+        color: #374151 !important;
+    }
+
     .cv-section {
-        margin-bottom: 0.9rem !important;
+        margin-bottom: 9px !important;
         break-inside: avoid;
     }
 
-    .cv-header {
-        padding-bottom: 0.7rem !important;
-        margin-bottom: 0.9rem !important;
+    .cv-bullet-list {
+        gap: 2px !important;
+        padding-left: 15px !important;
     }
 }
 

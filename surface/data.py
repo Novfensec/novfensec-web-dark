@@ -551,80 +551,145 @@ TIMELINE = [
 
 CV_EXPERIENCE = [
     {
-        "role": "Software Engineer and Product Designer",
-        "company": "Awfer Tech ltd",
-        "period": "Nov, 2025 - Present",
+        "role": "Software Engineer & Product Designer",
+        "company": "Awfer Tech Ltd.",
+        "period": "Nov 2025 - Present",
         "bullets": [
             (
-                "Developed the Awfer Control Board and its cross-platform implementation "
-                "(Windows, Linux, macOS). Built a secure administrative interface for "
-                "control and management of drivers by verified operators."
+                "Engineered the Awfer Control Board desktop application across Windows, "
+                "Linux, and macOS with an authenticated admin interface enabling verified "
+                "operators to manage and monitor drivers."
             ),
-            "Designing and implementing the drivers' application using the CarbonKivy UI library.",
+            (
+                "Designed and implemented the cross-platform driver application in Python "
+                "using CarbonKivy, building reusable UI components for operator workflows."
+            ),
         ],
     },
 ]
 
 CV_KEY_SKILLS = [
     {
-        "label": "Programming Languages",
-        "items": ["Python", "C", "C++", "Java", "JavaScript", "x86 Intel syntax Assembly"],
+        "label": "Languages",
+        "items": ["C", "C++", "Python", "x86 Assembly (Intel syntax)", "Java", "JavaScript"],
     },
     {
-        "label": "Core Competencies",
+        "label": "Systems & Frameworks",
         "items": [
-            "Data Structures and Algorithms",
+            "UEFI",
+            "CEF (Chromium Embedded Framework)",
+            "pybind11",
+            "FFmpeg",
+            "miniaudio",
+            "Kivy",
+            "Django",
+            "Android Gradle Plugin (AGP)",
+        ],
+    },
+    {
+        "label": "Tools & Toolchains",
+        "items": ["Git", "CMake", "MSVC", "GCC", "NASM", "QEMU", "Android SDK Build Tools", "Gradle"],
+    },
+    {
+        "label": "Core Areas",
+        "items": [
+            "Data Structures & Algorithms",
             "System Design",
-            "Native bindings",
-            "Web development",
-            "UI/UX",
-            "Cross-platform development (Windows, Linux, and Android)",
+            "C++/Python Native Bindings",
+            "Cross-Platform Architecture (Windows, Linux, macOS, Android)",
+            "UI/UX & Web Development",
         ],
     },
+]
+
+CV_PROJECTS = [
     {
-        "label": "Tools",
-        "items": [
-            "Git",
-            "CMake",
-            "MSVC",
-            "GCC",
-            "Android SDK build tools",
-            "NASM",
-            "QEMU",
-            "MS Office Suite",
-            "Google Workspace",
-        ],
+        "name": "pybindcef",
+        "stack": "C++, pybind11, Python, CEF",
+        "summary": (
+            "Developed native C++ Python bindings for the Chromium Embedded Framework "
+            "using pybind11, enabling embedded multi-tab Chromium browsers inside Python apps."
+        ),
+        "link_label": "github.com/Novfensec/pybindcef",
+        "link_url": "https://github.com/Novfensec/pybindcef",
+    },
+    {
+        "name": "ksproject",
+        "stack": "Python, Android AGP, Gradle, Windows, Linux",
+        "summary": (
+            "Core maintainer of a cross-platform Python app build toolchain (Android, iOS, "
+            "Windows, Linux, macOS). Built the pure Android Gradle Plugin (AGP) packaging "
+            "pipeline and lead Windows/Linux toolchain development and sister projects."
+        ),
+        "link_label": "github.com/kivy-school/ksproject",
+        "link_url": "https://github.com/kivy-school/ksproject",
+    },
+    {
+        "name": "VideoNative",
+        "stack": "C++, Python, FFmpeg, miniaudio",
+        "summary": (
+            "Built a lightweight C++ Python extension for hardware-accelerated video and "
+            "audio decoding, bypassing bottlenecks in pure-Python media libraries."
+        ),
+        "link_label": "github.com/Novfensec/VideoNative",
+        "link_url": "https://github.com/Novfensec/VideoNative",
+    },
+    {
+        "name": "CarbonKivy",
+        "stack": "Python, Kivy, Kvlang",
+        "summary": (
+            "Created and published an open-source UI library porting IBM Carbon Design "
+            "System components to Python's cross-platform Kivy framework."
+        ),
+        "link_label": "github.com/CarbonKivy/CarbonKivy",
+        "link_url": "https://github.com/CarbonKivy/CarbonKivy",
+    },
+    {
+        "name": "NfsBrowser (Desktop & Android)",
+        "stack": "Python, pybindcef, CarbonKivy, NfsWebview",
+        "summary": (
+            "Built multi-tab web browsers in Python for Desktop and Android, combining "
+            "pybindcef, NfsWebview, and CarbonKivy into end-to-end applications."
+        ),
+        "link_label": "github.com/Novfensec/NfsBrowser-Desktop",
+        "link_url": "https://github.com/Novfensec/NfsBrowser-Desktop",
+    },
+    {
+        "name": "nth",
+        "stack": "C, UEFI, ELF64",
+        "summary": (
+            "Authored an open-source UEFI bootloader and reference implementation for "
+            "the nth boot protocol with a graphical boot manager for 64-bit ELF and "
+            "Linux EFI stub kernels."
+        ),
+        "link_label": "github.com/Novfensec/nth",
+        "link_url": "https://github.com/Novfensec/nth",
     },
 ]
 
 CV_CERTIFICATIONS = [
     {
-        "title": "CS50x: Introduction to the Intellectual Enterprises of Computer Science and the Art of Programming",
+        "title": "CS50x: Introduction to Computer Science",
         "issuer": "Harvard University",
-        "date": "Dec, 2025",
+        "date": "Dec 2025",
         "url": "https://cs50.harvard.edu/certificates/6322bb8e-da26-49ad-9e8c-112c81d8a2a8",
     },
 ]
 
 CV_EDUCATION = [
     {
-        "degree": "B. Tech. in Computer Science and Engineering (Current)",
-        "institution": "Amity University Lucknow, Uttar Pradesh",
-        "period": "June, 2029",
-        "score": "1st year CGPA: 9.46",
+        "degree": "Bachelor of Technology (B.Tech) in Computer Science and Engineering",
+        "institution": "Amity University Lucknow, Uttar Pradesh, India",
+        "period": "Expected Jun 2029",
+        "score": "CGPA: 9.46 / 10.0 (Year 1)",
     },
-    {
-        "degree": "12th grade (PCM)",
-        "institution": "Saint James Sr. Sec. School, Hardoi, Uttar Pradesh (Central Board of Secondary Education)",
-        "period": "2024",
-        "score": "Percentage: 93.8%",
-    },
-    {
-        "degree": "10th grade",
-        "institution": "Saint James Sr. Sec. School, Hardoi, Uttar Pradesh (Central Board of Secondary Education)",
-        "period": "2022",
-        "score": "Percentage: 93.2%",
-    },
+]
+
+CV_OTHER_PACKAGES = [
+    {"name": "KvDeveloper", "note": "Kivy CLI scaffolding", "url": "https://pypi.org/project/kvdeveloper/"},
+    {"name": "coremlmath", "note": "C++ multithreaded ML math", "url": "https://pypi.org/project/coremlmath/"},
+    {"name": "pypresplash", "note": "cross-platform splash screens", "url": "https://pypi.org/project/pypresplash/"},
+    {"name": "tkmodule", "note": "Tkinter helpers", "url": "https://pypi.org/project/tkmodule/"},
 ]
 
 CV_FEATURED_SLUGS = [
@@ -637,9 +702,9 @@ CV_FEATURED_SLUGS = [
 ]
 
 CV_SUMMARY = (
-    "Software engineer, product designer, and CS undergrad maintaining open-source "
-    "C, C++, and Python tooling under Novfensec since 2020. Focused on cross-platform "
-    "architecture, native bindings, build toolchains, UI frameworks, and bootloaders."
+    "Systems and cross-platform software engineer building C, C++, and Python "
+    "tooling since 2020. Experienced with native Python bindings (pybind11, CEF, "
+    "FFmpeg), Android/Windows/Linux build toolchains, UI frameworks, and UEFI bootloaders."
 )
 
 

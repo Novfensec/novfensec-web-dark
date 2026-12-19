@@ -20,8 +20,9 @@ from .data import (
     CV_CERTIFICATIONS,
     CV_EDUCATION,
     CV_EXPERIENCE,
-    CV_FEATURED_SLUGS,
     CV_KEY_SKILLS,
+    CV_OTHER_PACKAGES,
+    CV_PROJECTS,
     CV_SUMMARY,
     FOCUS_AREAS,
     HERO_SLIDES,
@@ -148,18 +149,14 @@ def blog_post(request, slug: str):
 
 
 def cv(request):
-    project_map = {project["slug"]: project for project in PROJECTS}
-    selected_projects = [project_map[slug] for slug in CV_FEATURED_SLUGS if slug in project_map]
-    other_projects = [project for project in PROJECTS if project["slug"] not in CV_FEATURED_SLUGS]
     context = {
         "cv_summary": CV_SUMMARY,
         "cv_key_skills": CV_KEY_SKILLS,
         "cv_experience": CV_EXPERIENCE,
+        "cv_projects": CV_PROJECTS,
+        "cv_other_packages": CV_OTHER_PACKAGES,
         "cv_certifications": CV_CERTIFICATIONS,
         "cv_education": CV_EDUCATION,
-        "selected_projects": selected_projects,
-        "other_projects": other_projects,
-        "posts": POSTS,
     }
     return render(request, "surface/cv.html", context)
 

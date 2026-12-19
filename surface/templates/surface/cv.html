@@ -2,16 +2,15 @@
 
 {% block cv %}current{% endblock cv %}
 {% block title %}CV | {{ site_meta.owner }} (Novfensec){% endblock title %}
-{% block desc %}CV for Kartavya Shukla (Novfensec): Awfer Tech ltd experience, CS50x certification, B.Tech CSE at Amity University Lucknow, skills, and open-source projects.{% endblock desc %}
+{% block desc %}ATS-friendly CV for Kartavya Shukla (Novfensec): systems and cross-platform software engineer working with C, C++, Python, CEF, FFmpeg, Kivy, and UEFI.{% endblock desc %}
 
 {% block content %}
 <section class="py-5 cv-wrapper">
-    <div class="container" style="max-width: 58rem;">
+    <div class="container" style="max-width: 54rem;">
         <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4 no-print">
-            <div class="section-eyebrow mb-0">Curriculum Vitae</div>
+            <div class="section-eyebrow mb-0">ATS-Friendly CV (Single-Column)</div>
             <div class="d-flex flex-wrap gap-2">
                 <button type="button" class="btn-nfs-primary btn-sm-nfs" data-print-cv>
-                    {% include 'surface/_icon.html' with name='copy' size='14' %}
                     <span>Print / Save PDF</span>
                 </button>
                 <a href="{% url 'portfolio' %}" class="btn-nfs-secondary btn-sm-nfs">Portfolio</a>
@@ -20,57 +19,49 @@
         </div>
 
         <article class="cv-sheet nfs-card p-4 p-md-5">
-            <header class="cv-header pb-4 mb-4">
-                <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3">
-                    <div>
-                        <h1 class="display-6 fw-bold text-strong mb-1">{{ site_meta.owner }}</h1>
-                        <div class="text-cg font-mono small fw-semibold">{{ site_meta.location }}</div>
-                    </div>
-                    <div class="cv-contact-list small text-secondary-nfs text-md-end">
-                        <div>
-                            <a href="mailto:{{ site_meta.email }}">{{ site_meta.email }}</a>
-                            &nbsp;|&nbsp;
-                            <a href="{{ site_meta.site_url }}/" target="_blank" rel="noopener noreferrer">novfensec.vercel.app</a>
-                        </div>
-                        <div>
-                            <a href="{{ site_meta.github_url }}" target="_blank" rel="noopener noreferrer">github.com/Novfensec</a>
-                            &nbsp;|&nbsp;
-                            <a href="{{ site_meta.linkedin_url }}" target="_blank" rel="noopener noreferrer">linkedin.com/in/kartavya-shukla</a>
-                        </div>
-                    </div>
+            <header class="cv-header pb-3 mb-3">
+                <h1 class="h2 fw-bold text-strong mb-1">{{ site_meta.owner }}</h1>
+                <div class="small text-secondary-nfs mb-1">
+                    Systems &amp; Cross-Platform Software Engineer | Uttar Pradesh, India
+                </div>
+                <div class="small text-secondary-nfs cv-links-line">
+                    <a href="mailto:{{ site_meta.email }}">{{ site_meta.email }}</a>
+                    <span> | </span>
+                    <a href="{{ site_meta.site_url }}/" target="_blank" rel="noopener noreferrer">novfensec.vercel.app</a>
+                    <span> | </span>
+                    <a href="{{ site_meta.github_url }}" target="_blank" rel="noopener noreferrer">github.com/Novfensec</a>
+                    <span> | </span>
+                    <a href="{{ site_meta.linkedin_url }}" target="_blank" rel="noopener noreferrer">linkedin.com/in/kartavya-shukla</a>
                 </div>
             </header>
 
-            <section class="cv-section mb-4">
+            <section class="cv-section mb-3">
                 <h2 class="cv-heading">Summary</h2>
                 <p class="small text-secondary-nfs mb-0">{{ cv_summary }}</p>
             </section>
 
-            <section class="cv-section mb-4">
-                <h2 class="cv-heading">Key Skills</h2>
-                <ul class="cv-bullet-list small text-secondary-nfs mb-0">
+            <section class="cv-section mb-3">
+                <h2 class="cv-heading">Technical Skills</h2>
+                <div class="d-flex flex-column gap-1 small text-secondary-nfs">
                     {% for group in cv_key_skills %}
-                    <li>
+                    <div>
                         <strong class="text-strong">{{ group.label }}:</strong>
-                        {{ group.items|join:", " }}.
-                    </li>
+                        {{ group.items|join:", " }}
+                    </div>
                     {% endfor %}
-                </ul>
+                </div>
             </section>
 
-            <section class="cv-section mb-4">
-                <h2 class="cv-heading">Professional Experience</h2>
-                <div class="d-flex flex-column gap-3">
+            <section class="cv-section mb-3">
+                <h2 class="cv-heading">Experience</h2>
+                <div class="d-flex flex-column gap-2">
                     {% for exp in cv_experience %}
                     <div class="cv-entry">
-                        <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2 mb-1">
-                            <div>
-                                <h3 class="h6 fw-bold text-strong d-inline mb-0">{{ exp.role }}</h3>
-                                <span class="small text-secondary-nfs">, {{ exp.company }}</span>
-                            </div>
-                            <span class="small font-mono fw-semibold text-cg">{{ exp.period }}</span>
+                        <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2">
+                            <h3 class="h6 fw-bold text-strong mb-0">{{ exp.role }} | {{ exp.company }}</h3>
+                            <span class="small text-cg fw-semibold cv-date">{{ exp.period }}</span>
                         </div>
-                        <ul class="cv-bullet-list small text-secondary-nfs mb-0">
+                        <ul class="cv-bullet-list small text-secondary-nfs mt-1 mb-0">
                             {% for bullet in exp.bullets %}
                             <li>{{ bullet }}</li>
                             {% endfor %}
@@ -80,82 +71,59 @@
                 </div>
             </section>
 
-            <section class="cv-section mb-4">
+            <section class="cv-section mb-3">
                 <h2 class="cv-heading">Projects</h2>
                 <div class="d-flex flex-column gap-2">
-                    {% for project in selected_projects %}
+                    {% for project in cv_projects %}
                     <div class="cv-entry">
                         <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2">
-                            <div class="min-w-0">
-                                <span class="fw-bold text-strong small">{{ project.name }}</span>
-                                <span class="small text-secondary-nfs"> - {{ project.description }}</span>
-                            </div>
-                            <div class="small font-mono d-flex flex-wrap gap-2 flex-shrink-0">
-                                {% if project.repo_url %}
-                                <a href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>
-                                {% endif %}
-                                {% if project.package_url %}
-                                <a href="{{ project.package_url }}" target="_blank" rel="noopener noreferrer">{{ project.package_label|default:"Link" }}</a>
-                                {% endif %}
-                            </div>
+                            <h3 class="h6 fw-bold text-strong mb-0">
+                                {{ project.name }}
+                                <span class="fw-normal text-muted-nfs small">({{ project.stack }})</span>
+                            </h3>
+                            <a href="{{ project.link_url }}" target="_blank" rel="noopener noreferrer" class="small cv-url">{{ project.link_label }}</a>
                         </div>
+                        <p class="small text-secondary-nfs mb-0 mt-1">{{ project.summary }}</p>
                     </div>
                     {% endfor %}
+                    <div class="small text-secondary-nfs mt-1">
+                        <strong class="text-strong">Other PyPI Packages:</strong>
+                        {% for pkg in cv_other_packages %}
+                        <a href="{{ pkg.url }}" target="_blank" rel="noopener noreferrer">{{ pkg.name }}</a> ({{ pkg.note }}){% if not forloop.last %}, {% endif %}
+                        {% endfor %}
+                    </div>
                 </div>
             </section>
 
-            <section class="cv-section mb-4">
-                <h2 class="cv-heading">Certifications</h2>
-                <div class="d-flex flex-column gap-2">
-                    {% for cert in cv_certifications %}
-                    <div class="cv-entry">
-                        <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2">
-                            <div class="small">
-                                <strong class="text-strong">{{ cert.title }}</strong>
-                                <span class="text-secondary-nfs"> | {{ cert.issuer }}</span>
-                            </div>
-                            <span class="small font-mono fw-semibold text-cg">{{ cert.date }}</span>
-                        </div>
-                        <div class="small font-mono mt-1">
-                            <a href="{{ cert.url }}" target="_blank" rel="noopener noreferrer">{{ cert.url }}</a>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-            </section>
-
-            <section class="cv-section mb-4">
+            <section class="cv-section mb-3">
                 <h2 class="cv-heading">Education</h2>
-                <div class="d-flex flex-column gap-3">
-                    {% for edu in cv_education %}
-                    <div class="cv-entry">
-                        <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2">
-                            <h3 class="h6 fw-bold text-strong mb-0">{{ edu.degree }}</h3>
-                            <span class="small font-mono fw-semibold text-cg">{{ edu.period }}</span>
-                        </div>
-                        <div class="small text-secondary-nfs">{{ edu.institution }}</div>
-                        <div class="small text-muted-nfs">{{ edu.score }}</div>
+                {% for edu in cv_education %}
+                <div class="cv-entry">
+                    <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2">
+                        <h3 class="h6 fw-bold text-strong mb-0">{{ edu.degree }}</h3>
+                        <span class="small text-cg fw-semibold cv-date">{{ edu.period }}</span>
                     </div>
-                    {% endfor %}
+                    <div class="small text-secondary-nfs">{{ edu.institution }} | {{ edu.score }}</div>
                 </div>
+                {% endfor %}
             </section>
 
             <section class="cv-section">
-                <h2 class="cv-heading">Other Published Packages &amp; Projects</h2>
-                <div class="row g-2 small">
-                    {% for project in other_projects %}
-                    <div class="col-sm-6">
-                        <span class="fw-semibold text-strong">{{ project.name }}</span>
-                        <span class="text-muted-nfs">({{ project.stack|join:", " }})</span>
-                        {% if project.repo_url %}
-                        &middot; <a href="{{ project.repo_url }}" target="_blank" rel="noopener noreferrer">GitHub</a>
-                        {% endif %}
-                        {% if project.package_url %}
-                        &middot; <a href="{{ project.package_url }}" target="_blank" rel="noopener noreferrer">{{ project.package_label|default:"Link" }}</a>
-                        {% endif %}
+                <h2 class="cv-heading">Certifications</h2>
+                {% for cert in cv_certifications %}
+                <div class="cv-entry">
+                    <div class="d-flex flex-wrap align-items-baseline justify-content-between gap-2">
+                        <div class="small">
+                            <strong class="text-strong">{{ cert.title }}</strong>
+                            <span class="text-secondary-nfs"> | {{ cert.issuer }}</span>
+                        </div>
+                        <span class="small text-cg fw-semibold cv-date">{{ cert.date }}</span>
                     </div>
-                    {% endfor %}
+                    <div class="small mt-1">
+                        <a href="{{ cert.url }}" target="_blank" rel="noopener noreferrer" class="cv-url">{{ cert.url }}</a>
+                    </div>
                 </div>
+                {% endfor %}
             </section>
         </article>
     </div>
