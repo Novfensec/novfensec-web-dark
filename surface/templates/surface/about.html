@@ -48,11 +48,12 @@
                         which provides a full Android AGP build toolchain with a Windows build toolchain in development.
                     </p>
                     <div class="d-flex flex-wrap gap-2">
-                        <a href="{% url 'portfolio' %}" class="btn-nfs-primary">
-                            <span>View Portfolio</span>
+                        <a href="{% url 'cv' %}" class="btn-nfs-primary">
+                            <span>View CV</span>
                             {% include 'surface/_icon.html' with name='arrow-right' size='16' %}
                         </a>
-                        <a href="{% url 'contact' %}" class="btn-nfs-secondary">Get in Touch</a>
+                        <a href="{% url 'portfolio' %}" class="btn-nfs-secondary">View Portfolio</a>
+                        <a href="{% url 'contact' %}" class="btn-nfs-ghost">Get in Touch</a>
                     </div>
                 </div>
             </div>

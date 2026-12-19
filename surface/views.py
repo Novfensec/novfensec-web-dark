@@ -17,6 +17,12 @@ from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.safestring import mark_safe
 
 from .data import (
+    CV_CERTIFICATIONS,
+    CV_EDUCATION,
+    CV_EXPERIENCE,
+    CV_FEATURED_SLUGS,
+    CV_KEY_SKILLS,
+    CV_SUMMARY,
     FOCUS_AREAS,
     HERO_SLIDES,
     POSTS,
@@ -141,6 +147,23 @@ def blog_post(request, slug: str):
     return render(request, "surface/blog_post.html", {"post": post})
 
 
+def cv(request):
+    project_map = {project["slug"]: project for project in PROJECTS}
+    selected_projects = [project_map[slug] for slug in CV_FEATURED_SLUGS if slug in project_map]
+    other_projects = [project for project in PROJECTS if project["slug"] not in CV_FEATURED_SLUGS]
+    context = {
+        "cv_summary": CV_SUMMARY,
+        "cv_key_skills": CV_KEY_SKILLS,
+        "cv_experience": CV_EXPERIENCE,
+        "cv_certifications": CV_CERTIFICATIONS,
+        "cv_education": CV_EDUCATION,
+        "selected_projects": selected_projects,
+        "other_projects": other_projects,
+        "posts": POSTS,
+    }
+    return render(request, "surface/cv.html", context)
+
+
 def sponsor(request):
     return render(request, "surface/sponsor.html", {"support_links": SUPPORT_LINKS})
 
@@ -184,6 +207,7 @@ def sitemap(request):
         ("/", today),
         ("/portfolio/", today),
         ("/about/", today),
+        ("/cv/", today),
         ("/blog/", today),
         ("/contact/", today),
         ("/sponsor/", today),

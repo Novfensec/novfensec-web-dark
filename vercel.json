@@ -17,6 +17,8 @@
     { "source": "/paypal", "destination": "https://paypal.me/KARTAVYASHUKLA", "permanent": false },
     { "source": "/support", "destination": "/sponsor/", "permanent": false },
     { "source": "/donate", "destination": "/sponsor/", "permanent": false },
+    { "source": "/resume", "destination": "/cv/", "permanent": false },
+    { "source": "/resume/", "destination": "/cv/", "permanent": false },
     { "source": "/sitemap_index.xml", "destination": "/sitemap.xml", "permanent": true },
     { "source": "/projects", "destination": "/portfolio/", "permanent": true },
     { "source": "/projects/", "destination": "/portfolio/", "permanent": true },

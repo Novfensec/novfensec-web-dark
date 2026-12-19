@@ -65,6 +65,7 @@ def build(output_dir: Path, base_path: str = "") -> None:
     routes: list[tuple[str, str]] = [
         ("/", "index.html"),
         ("/about/", "about/index.html"),
+        ("/cv/", "cv/index.html"),
         ("/portfolio/", "portfolio/index.html"),
         ("/blog/", "blog/index.html"),
         ("/contact/", "contact/index.html"),

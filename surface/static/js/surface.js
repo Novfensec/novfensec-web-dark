@@ -407,5 +407,14 @@
         });
     }
 
+    // ------------------------------------------------------------------
+    // 9. Printable CV button
+    // ------------------------------------------------------------------
+    document.querySelectorAll("[data-print-cv]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+            window.print();
+        });
+    });
+
     applyTheme(getCurrentTheme(), false);
 })();

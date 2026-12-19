@@ -9,6 +9,7 @@ Migrated and expanded from [`novfensec-web`](https://github.com/Novfensec/novfen
 - **Home**: Hero, terminal card, 3-slide carousel, focus areas, featured projects, article link, and YouTube / Sponsors links.
 - **Portfolio**: Filterable list of projects (`nth`, `ksproject`, `pybindcef`, `VideoNative`, `CarbonKivy`, `KvDeveloper`, `NfsBrowser-Desktop`, `coremlmath`, `NfsWebview`, `NfsBrowser`, `tkmodule`, `pypresplash`, plus older 2020-2022 projects), developer profile links, and sponsorship links.
 - **About**: Background since 2020, core competencies (languages, domains, toolchains, frameworks), and timeline.
+- **CV**: Print-ready resume at `/cv/` (also `/resume/`) with Awfer Tech ltd experience, CS50x certification, education, skills, projects, and a `Print / Save PDF` button.
 - **Blog**: Static-friendly article pages, starting with the March 2022 *Building a Notepad Application with TkModule* post.
 - **Contact**: Saves to SQLite when running Django directly. Uses `mailto:` (or optional `FORMSPREE_ENDPOINT`) in static builds.
 - **Support / Donate**: `/sponsor/` (also `/support/` and `/donate/` on Django/Vercel) with GitHub Sponsors (`/github-sponsors`) and PayPal (`/paypal`), plus a bottom banner that visitors can hide for their browser session via `sessionStorage`.

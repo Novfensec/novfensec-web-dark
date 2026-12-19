@@ -318,8 +318,8 @@ a:hover {
     gap: 0.35rem;
     color: var(--text-secondary);
     font-weight: 500;
-    font-size: 0.94rem;
-    padding: 0.45rem 0.85rem;
+    font-size: 0.91rem;
+    padding: 0.42rem 0.68rem;
     border-radius: var(--radius-sm);
     border: 1px solid transparent;
     transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
@@ -1106,6 +1106,123 @@ body.has-support-banner .site-footer {
 
 .footer-link:hover {
     color: var(--chrome-green);
+}
+
+/* CV / Printable Resume */
+.cv-sheet:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+.cv-header {
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.cv-heading {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--chrome-green);
+    padding-bottom: 0.32rem;
+    margin-bottom: 0.75rem;
+    border-bottom: 1px solid var(--border-subtle);
+}
+
+.cv-bullet-list {
+    padding-left: 1.15rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+}
+
+.cv-entry {
+    break-inside: avoid;
+}
+
+@page {
+    size: A4;
+    margin: 12mm;
+}
+
+@media print {
+    html,
+    body,
+    [data-bs-theme="dark"],
+    [data-bs-theme="light"] {
+        background: #ffffff !important;
+        background-image: none !important;
+        color: #111827 !important;
+        color-scheme: light !important;
+    }
+
+    .site-header,
+    .site-footer,
+    .support-banner-wrap,
+    .skip-link,
+    .no-print,
+    dialog.search-dialog {
+        display: none !important;
+    }
+
+    .cv-wrapper {
+        padding: 0 !important;
+    }
+
+    .cv-wrapper .container {
+        max-width: 100% !important;
+        padding: 0 !important;
+    }
+
+    .cv-sheet {
+        background: #ffffff !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        border-radius: 0 !important;
+    }
+
+    .cv-sheet .text-strong,
+    .cv-sheet h1,
+    .cv-sheet h2,
+    .cv-sheet h3,
+    .cv-sheet strong {
+        color: #000000 !important;
+    }
+
+    .cv-sheet .text-secondary-nfs,
+    .cv-sheet .text-muted-nfs,
+    .cv-sheet p,
+    .cv-sheet li,
+    .cv-sheet div {
+        color: #1f2937 !important;
+    }
+
+    .cv-sheet .text-cg,
+    .cv-heading {
+        color: #0a5c20 !important;
+    }
+
+    .cv-heading,
+    .cv-header {
+        border-color: #cbd5e1 !important;
+    }
+
+    .cv-sheet a {
+        color: #0a3255 !important;
+        text-decoration: none !important;
+    }
+
+    .cv-section {
+        margin-bottom: 0.9rem !important;
+        break-inside: avoid;
+    }
+
+    .cv-header {
+        padding-bottom: 0.7rem !important;
+        margin-bottom: 0.9rem !important;
+    }
 }
 
 /* Utility */

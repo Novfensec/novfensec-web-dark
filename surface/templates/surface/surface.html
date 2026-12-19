@@ -84,6 +84,9 @@
                             <a class="nav-link-nfs {% block blog %}{% endblock blog %}" href="{% url 'blog' %}">Blog</a>
                         </li>
                         <li class="nav-item">
+                            <a class="nav-link-nfs {% block cv %}{% endblock cv %}" href="{% url 'cv' %}">CV</a>
+                        </li>
+                        <li class="nav-item">
                             <a class="nav-link-nfs {% block contact %}{% endblock contact %}" href="{% url 'contact' %}">Contact</a>
                         </li>
                         <li class="nav-item">
@@ -166,6 +169,7 @@
                         <span class="small text-muted-nfs">Copyright &copy; {{ site_meta.founded_year }}-{{ current_year }} {{ site_meta.owner }}</span>
                     </div>
                     <div class="small mt-1 d-flex flex-wrap justify-content-center justify-content-md-start gap-3">
+                        <a class="footer-link" href="{% url 'cv' %}">CV</a>
                         <a class="footer-link" href="{% url 'sponsor' %}">Support</a>
                         <a class="footer-link" href="{{ site_meta.legacy_site_url }}" target="_blank" rel="noopener noreferrer">Legacy</a>
                         <a class="footer-link" href="{% url 'privacy' %}">Privacy</a>

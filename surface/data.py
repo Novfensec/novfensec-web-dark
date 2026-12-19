@@ -8,6 +8,7 @@ SITE_META = {
     "brand": "Novfensec",
     "brand_legal": "Novfensec Inc.",
     "owner": "Kartavya Shukla",
+    "location": "Hardoi, Uttar Pradesh, India",
     "tagline": "Systems & Software Engineer | Open-Source Maintainer",
     "email": "novfensec@protonmail.com",
     "github_url": "https://github.com/Novfensec",
@@ -153,12 +154,11 @@ PROJECTS = [
         "icon": "layers",
         "tagline": "Full Android & Windows Build Toolchain",
         "description": (
-            "Kivy project manager with a full Android build toolchain that packages "
-            "Python apps as pure Android Gradle Plugin (AGP) projects without "
-            "buildozer or python-for-android at build time. Windows build toolchain "
-            "is under development."
+            "Kivy project manager for cross-platform Python apps (Android, iOS, Windows, "
+            "Linux, macOS). Core developer managing the Android, Windows, and Linux build "
+            "toolchains and sister projects, packaging Android apps as pure AGP projects."
         ),
-        "stack": ["Python", "Android AGP", "Gradle", "Windows (WIP)"],
+        "stack": ["Python", "Android AGP", "Gradle", "Windows", "Linux"],
         "repo_url": "https://github.com/kivy-school/ksproject",
         "package_url": None,
         "package_label": None,
@@ -172,10 +172,10 @@ PROJECTS = [
         "icon": "globe",
         "tagline": "High-Performance Python Bindings for CEF",
         "description": (
-            "Native C++ Python bindings for the Chromium Embedded Framework (CEF). "
-            "Embed Chromium-based browsers directly inside Python apps."
+            "Native C++ Python bindings for the Chromium Embedded Framework (CEF) built "
+            "with pybind11. Embed Chromium-based browsers directly inside Python apps."
         ),
-        "stack": ["C++", "Python", "CEF", "Chromium"],
+        "stack": ["C++", "pybind11", "Python", "CEF"],
         "repo_url": "https://github.com/Novfensec/pybindcef",
         "package_url": "https://pypi.org/project/pybindcef/",
         "package_label": "PyPI",
@@ -549,6 +549,100 @@ TIMELINE = [
 ]
 
 
+CV_EXPERIENCE = [
+    {
+        "role": "Software Engineer and Product Designer",
+        "company": "Awfer Tech ltd",
+        "period": "Nov, 2025 - Present",
+        "bullets": [
+            (
+                "Developed the Awfer Control Board and its cross-platform implementation "
+                "(Windows, Linux, macOS). Built a secure administrative interface for "
+                "control and management of drivers by verified operators."
+            ),
+            "Designing and implementing the drivers' application using the CarbonKivy UI library.",
+        ],
+    },
+]
+
+CV_KEY_SKILLS = [
+    {
+        "label": "Programming Languages",
+        "items": ["Python", "C", "C++", "Java", "JavaScript", "x86 Intel syntax Assembly"],
+    },
+    {
+        "label": "Core Competencies",
+        "items": [
+            "Data Structures and Algorithms",
+            "System Design",
+            "Native bindings",
+            "Web development",
+            "UI/UX",
+            "Cross-platform development (Windows, Linux, and Android)",
+        ],
+    },
+    {
+        "label": "Tools",
+        "items": [
+            "Git",
+            "CMake",
+            "MSVC",
+            "GCC",
+            "Android SDK build tools",
+            "NASM",
+            "QEMU",
+            "MS Office Suite",
+            "Google Workspace",
+        ],
+    },
+]
+
+CV_CERTIFICATIONS = [
+    {
+        "title": "CS50x: Introduction to the Intellectual Enterprises of Computer Science and the Art of Programming",
+        "issuer": "Harvard University",
+        "date": "Dec, 2025",
+        "url": "https://cs50.harvard.edu/certificates/6322bb8e-da26-49ad-9e8c-112c81d8a2a8",
+    },
+]
+
+CV_EDUCATION = [
+    {
+        "degree": "B. Tech. in Computer Science and Engineering (Current)",
+        "institution": "Amity University Lucknow, Uttar Pradesh",
+        "period": "June, 2029",
+        "score": "1st year CGPA: 9.46",
+    },
+    {
+        "degree": "12th grade (PCM)",
+        "institution": "Saint James Sr. Sec. School, Hardoi, Uttar Pradesh (Central Board of Secondary Education)",
+        "period": "2024",
+        "score": "Percentage: 93.8%",
+    },
+    {
+        "degree": "10th grade",
+        "institution": "Saint James Sr. Sec. School, Hardoi, Uttar Pradesh (Central Board of Secondary Education)",
+        "period": "2022",
+        "score": "Percentage: 93.2%",
+    },
+]
+
+CV_FEATURED_SLUGS = [
+    "pybindcef",
+    "carbonkivy",
+    "nfsbrowser-desktop",
+    "ksproject",
+    "videonative",
+    "nth",
+]
+
+CV_SUMMARY = (
+    "Software engineer, product designer, and CS undergrad maintaining open-source "
+    "C, C++, and Python tooling under Novfensec since 2020. Focused on cross-platform "
+    "architecture, native bindings, build toolchains, UI frameworks, and bootloaders."
+)
+
+
 def build_search_index() -> list[dict[str, str]]:
     """Return a compact JSON-serializable index powering instant client-side search."""
     items: list[dict[str, str]] = [
@@ -558,6 +652,13 @@ def build_search_index() -> list[dict[str, str]]:
             "description": "Hero showcase, focus areas, and featured Novfensec projects.",
             "url": "/",
             "keywords": "home novfensec kartavya start landing",
+        },
+        {
+            "title": "CV / Resume",
+            "kind": "Page",
+            "description": "Printable CV for Kartavya Shukla covering competencies, projects, and timeline.",
+            "url": "/cv/",
+            "keywords": "cv resume pdf print skills experience kartavya shukla",
         },
         {
             "title": "Portfolio",

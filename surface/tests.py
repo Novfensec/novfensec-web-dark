@@ -11,6 +11,8 @@ class SurfaceRoutesTests(TestCase):
         routes = [
             reverse("home"),
             reverse("about"),
+            reverse("cv"),
+            reverse("resume"),
             reverse("portfolio"),
             reverse("blog"),
             reverse("contact"),
@@ -106,6 +108,16 @@ class SurfaceRoutesTests(TestCase):
 
         login_page = self.client.get(reverse("login"))
         self.assertContains(login_page, 'name="robots" content="noindex, nofollow"')
+
+    def test_cv_page_renders_details_without_private_phone(self):
+        response = self.client.get(reverse("cv"))
+        self.assertEqual(response.status_code, 200)
+        self.assertContains(response, "Awfer Tech ltd")
+        self.assertContains(response, "Amity University Lucknow")
+        self.assertContains(response, "CS50x")
+        self.assertContains(response, "data-print-cv")
+        self.assertNotContains(response, "9336250701")
+        self.assertNotContains(response, 'id="nfsSupportBanner"')
 
     def test_contact_submission_persists(self):
         response = self.client.post(
