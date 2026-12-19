@@ -23,6 +23,7 @@ SITE_META = {
     "paypal_url": "https://paypal.me/KARTAVYASHUKLA",
     "opencollective_url": "https://opencollective.com/KvDeveloper",
     "site_url": "https://novfensec.vercel.app",
+    "legacy_site_url": "https://novfensec-legacy.vercel.app",
     "orig_repo_url": "https://github.com/Novfensec/novfensec-web",
     "dark_repo_url": "https://github.com/Novfensec/novfensec-web-dark",
     "google_site_verification": "BVeOMOIR5PYCZt885TNx6W2DF5x9vgeJ8qGTI9oFoG0",
@@ -585,6 +586,14 @@ def build_search_index() -> list[dict[str, str]]:
             "description": "Send a message or reach out via novfensec@protonmail.com.",
             "url": "/contact/",
             "keywords": "contact email message hire collaborate protonmail",
+        },
+        {
+            "title": "Legacy Site (2020)",
+            "kind": "Archive",
+            "description": "Original Novfensec Django site running at novfensec-legacy.vercel.app.",
+            "url": SITE_META["legacy_site_url"],
+            "external": "true",
+            "keywords": "legacy archive old original 2020 novfensec-web novfensec-legacy",
         },
         {
             "title": "Support / Donate",

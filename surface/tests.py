@@ -99,6 +99,7 @@ class SurfaceRoutesTests(TestCase):
         self.assertContains(home, '<link rel="canonical" href="https://novfensec.vercel.app/">')
         self.assertContains(home, 'application/ld+json')
         self.assertContains(home, 'name="robots" content="index, follow"')
+        self.assertContains(home, "https://novfensec-legacy.vercel.app")
 
         not_found = self.client.get("/does-not-exist/")
         self.assertContains(not_found, 'name="robots" content="noindex, nofollow"', status_code=404)

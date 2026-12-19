@@ -165,8 +165,9 @@
                         <span class="fw-semibold text-strong">Novfensec<span class="brand-dot">.</span></span>
                         <span class="small text-muted-nfs">Copyright &copy; {{ site_meta.founded_year }}-{{ current_year }} {{ site_meta.owner }}</span>
                     </div>
-                    <div class="small mt-1 d-flex justify-content-center justify-content-md-start gap-3">
+                    <div class="small mt-1 d-flex flex-wrap justify-content-center justify-content-md-start gap-3">
                         <a class="footer-link" href="{% url 'sponsor' %}">Support</a>
+                        <a class="footer-link" href="{{ site_meta.legacy_site_url }}" target="_blank" rel="noopener noreferrer">Legacy</a>
                         <a class="footer-link" href="{% url 'privacy' %}">Privacy</a>
                         <a class="footer-link" href="{% url 'terms' %}">Terms</a>
                         <a class="footer-link" href="{{ site_meta.dark_repo_url }}" target="_blank" rel="noopener noreferrer">Source</a>
